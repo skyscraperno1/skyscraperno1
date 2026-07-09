@@ -1,121 +1,79 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { useCallback, useMemo, useRef, useState } from 'react'
+import { HomeMenu } from './features/home/components/HomeMenu'
+import { homeSections } from './features/home/homeSections'
+import { useHomeScrollTriggers } from './features/home/hooks/useHomeScrollTriggers'
+import { ContactSection } from './features/home/sections/ContactSection/ContactSection'
+import { IntroSection } from './features/home/sections/IntroSection/IntroSection'
+import { ProfileSection } from './features/home/sections/ProfileSection/ProfileSection'
+import { WorkSection } from './features/home/sections/WorkSection/WorkSection'
+
+const sectionComponents = {
+  intro: IntroSection,
+  work: WorkSection,
+  profile: ProfileSection,
+  contact: ContactSection,
+}
 
 function App() {
-  const [count, setCount] = useState(0)
+  const pageRef = useRef(null)
+  const navProgressRef = useRef(null)
+  const [activeSection, setActiveSection] = useState(null)
+  const [menuTitlePositions, setMenuTitlePositions] = useState([])
+
+  const handleActiveSectionChange = useCallback((sectionId) => {
+    setActiveSection((currentSectionId) =>
+      currentSectionId === sectionId ? currentSectionId : sectionId,
+    )
+  }, [])
+
+  const handleMenuTitlePositionsChange = useCallback((positions) => {
+    setMenuTitlePositions((currentPositions) => {
+      const hasSamePositions =
+        currentPositions.length === positions.length &&
+        currentPositions.every((position, index) => (
+          position.id === positions[index]?.id &&
+          Math.abs(position.progress - positions[index].progress) < 0.001
+        ))
+
+      return hasSamePositions ? currentPositions : positions
+    })
+  }, [])
+
+  useHomeScrollTriggers({
+    rootRef: pageRef,
+    progressRef: navProgressRef,
+    sections: homeSections,
+    onActiveSectionChange: handleActiveSectionChange,
+    onMenuTitlePositionsChange: handleMenuTitlePositionsChange,
+  })
+
+  const sectionIndex = useMemo(
+    () => homeSections.findIndex((section) => section.id === activeSection),
+    [activeSection],
+  )
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <main ref={pageRef} className="relative z-20 min-h-screen bg-transparent text-[#111]">
+      <HomeMenu
+        sections={homeSections}
+        activeSection={activeSection}
+        titlePositions={menuTitlePositions}
+        progressRef={navProgressRef}
+      />
 
-      <div className="ticks"></div>
+      <div className="w-full">
+        {homeSections.map((section, index) => {
+          const HomeSection = sectionComponents[section.id]
+          return <HomeSection key={section.id} section={section} index={index} />
+        })}
+      </div>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      <div className="fixed bottom-5 right-5 hidden items-center gap-2 rounded-full border border-[#111]/12 bg-[#f7f7f5]/80 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#111]/56 backdrop-blur-xl md:flex">
+        <span>{String(Math.max(sectionIndex + 1, 1)).padStart(2, '0')}</span>
+        <span className="h-px w-8 bg-[#111]/24" />
+        <span>{String(homeSections.length).padStart(2, '0')}</span>
+      </div>
+    </main>
   )
 }
 

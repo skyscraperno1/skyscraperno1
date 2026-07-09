@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Layered Burger Scroll</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: #050505;
+        color: #fff;
+        font-family: Arial, sans-serif;
+      }
+
+      .intro,
+      .outro {
+        height: 100vh;
+        display: grid;
+        place-items: center;
+        font-size: 42px;
+      }
+
+      .scroll-scene {
+        height: 360vh;
+        position: relative;
+      }
+
+      .sticky {
+        height: 100vh;
+        position: sticky;
+        top: 0;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      }
+
+      .scene {
+        width: min(92vw, 820px);
+        height: min(92vh, 820px);
+      }
+
+      svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+
+      .layer {
+        transform-box: fill-box;
+        transform-origin: center;
+        will-change: transform;
+      }
+
+      .line {
+        fill: none;
+        stroke: #f5f5f5;
+        stroke-width: 1.15;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .thin {
+        stroke-width: 0.75;
+        opacity: 0.72;
+      }
+
+      .mid {
+        opacity: 0.82;
+      }
+
+      .fill {
+        fill: #f5f5f5;
+      }
+
+      .soft-fill {
+        fill: #f5f5f5;
+        opacity: 0.85;
+      }
+
+      .hair {
+        stroke-width: 0.45;
+        opacity: 0.72;
+      }
+
+      .dashed {
+        stroke-dasharray: 4 5;
+      }
+
+      .slab {
+        stroke-width: 0.55;
+        opacity: 0.45;
+      }
+
+      .connector {
+        stroke-width: 1.15;
+        opacity: 0.5;
+        stroke-dasharray: 0.1 4;
+      }
+
+      .vertical-connectors {
+        pointer-events: none;
+      }
+
+      .island-surface {
+        fill: #050505;
+      }
+
+      .stone-top {
+        fill: #f5f5f5;
+        fill-opacity: 0.42;
+        stroke: #f5f5f5;
+        stroke-width: 0.85;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .stone-side {
+        fill: #f5f5f5;
+        fill-opacity: 0.18;
+        stroke: #f5f5f5;
+        stroke-width: 0.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .stone-line {
+        fill: none;
+        stroke: #f5f5f5;
+        stroke-width: 0.45;
+        opacity: 0.62;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .stone-contact {
+        fill: #f5f5f5;
+        opacity: 0.1;
+      }
+
+      .layer-dot {
+        fill: #f5f5f5;
+        opacity: 0.72;
+      }
+
+      .hanging-curve {
+        fill: none;
+        stroke: #f5f5f5;
+        stroke-width: 0.9;
+        opacity: 0.42;
+        stroke-dasharray: 1 3;
+        stroke-linecap: round;
+      }
+
+      .vegetation {
+        fill: #f5f5f5;
+        fill-opacity: 0.26;
+        stroke: #f5f5f5;
+        stroke-width: 0.82;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .vegetation-dark {
+        fill: #f5f5f5;
+        fill-opacity: 0.34;
+        stroke: #f5f5f5;
+        stroke-width: 0.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .root-curve {
+        fill: none;
+        stroke: #f5f5f5;
+        stroke-width: 0.72;
+        opacity: 0.58;
+        stroke-linecap: round;
+      }
+
+      .bun-main {
+        stroke-width: 1;
+        opacity: 0.95;
+      }
+
+      .bun-thin {
+        stroke-width: 0.55;
+        opacity: 0.72;
+      }
+
+      .bun-hair {
+        stroke-width: 0.38;
+        opacity: 0.55;
+      }
+
+      .bun-dash {
+        stroke-width: 0.5;
+        opacity: 0.65;
+        stroke-dasharray: 3 4;
+      }
+
+      .bun-dash-soft {
+        stroke-width: 0.38;
+        opacity: 0.5;
+        stroke-dasharray: 2 4;
+      }
+
+      .bun-main {
+        stroke-width: 1;
+        opacity: 0.95;
+      }
+
+      .bun-thin {
+        stroke-width: 0.38;
+        opacity: 0.55;
+      }
+
+      .bun-hair {
+        stroke-width: 0.38;
+        opacity: 0.55;
+      }
+
+      .bun-dash {
+        stroke-width: 1;
+        opacity: 0.62;
+        stroke-dasharray: 4 3;
+      }
+
+      .bun-dash-soft {
+        stroke-width: 0.75;
+        opacity: 0.48;
+        stroke-dasharray: 3 3;
+      }
+    </style>
+  </head>
+
+  <body>
+    <section class="intro">Scroll ↓</section>
+
+    <section class="scroll-scene" id="scene">
+      <div class="sticky">
+        <div class="scene">
+          <svg viewBox="0 0 900 900">
+            <!-- top bun / mesh stone -->
+            <g class="layer layer-top">
+              <!-- 外轮廓，只有这一根是 bun-main -->
+              <path
+                class="line bun-main"
+                d="M189.4 206.4
+                  L240 142.4
+                  L385.3 122.7
+                  L541.3 151.2
+                  L698.2 193.9
+                  L750.6 208
+                  L750.6 277.4
+                  L730.1 289.1
+                  L702 295.3
+                  L641 295
+                  L568.7 295
+                  L449.2 286.8
+                  L291 255.6
+                  L255.9 241.9
+                  Z"
+              />
+
+              <!-- 内部三角线，全部 hair -->
+              <path class="line bun-hair" d="M240 142.4 L216.9 172.2" />
+              <path class="line bun-hair" d="M216.9 172.2 L189.4 206.4" />
+              <path class="line bun-hair" d="M216.9 172.2 L257.1 205.1" />
+              <path class="line bun-hair" d="M189.4 206.4 L257.1 205.1" />
+              <path class="line bun-hair" d="M257.1 205.1 L255.9 241.9" />
+              <path class="line bun-hair" d="M257.1 205.1 L291 255.6" />
+              <path class="line bun-hair" d="M255.9 241.9 L291 255.6" />
+
+              <path class="line bun-hair" d="M240 142.4 L343.5 129.7" />
+              <path class="line bun-hair" d="M240 142.4 L372.5 174.5" />
+              <path class="line bun-hair" d="M216.9 172.2 L343.5 129.7" />
+              <path class="line bun-hair" d="M257.1 205.1 L372.5 174.5" />
+              <path class="line bun-hair" d="M257.1 205.1 L321.4 219.6" />
+              <path class="line bun-hair" d="M321.4 219.6 L372.5 174.5" />
+              <path class="line bun-hair" d="M321.4 219.6 L294.5 228.7" />
+              <path class="line bun-hair" d="M294.5 228.7 L291 255.6" />
+              <path class="line bun-hair" d="M294.5 228.7 L381.2 221.7" />
+              <path class="line bun-hair" d="M291 255.6 L381.2 221.7" />
+
+              <path class="line bun-hair" d="M343.5 129.7 L385.3 122.7" />
+              <path class="line bun-hair" d="M343.5 129.7 L372.5 174.5" />
+              <path class="line bun-hair" d="M385.3 122.7 L372.5 174.5" />
+              <path class="line bun-hair" d="M385.3 122.7 L414.7 145" />
+              <path class="line bun-hair" d="M414.7 145 L443.6 137.1" />
+              <path class="line bun-hair" d="M385.3 122.7 L443.6 137.1" />
+              <path class="line bun-hair" d="M443.6 137.1 L372.5 174.5" />
+              <path class="line bun-hair" d="M443.6 137.1 L478.6 200.5" />
+              <path class="line bun-hair" d="M372.5 174.5 L478.6 200.5" />
+              <path class="line bun-hair" d="M372.5 174.5 L423 221.7" />
+              <path class="line bun-hair" d="M423 221.7 L478.6 200.5" />
+
+              <path class="line bun-hair" d="M381.2 221.7 L391.4 251" />
+              <path class="line bun-hair" d="M391.4 251 L449.2 259" />
+              <path class="line bun-hair" d="M381.2 221.7 L449.2 259" />
+              <path class="line bun-hair" d="M391.4 251 L402.3 215" />
+              <path class="line bun-hair" d="M402.3 215 L449.2 259" />
+              <path class="line bun-hair" d="M402.3 215 L423 221.7" />
+              <path class="line bun-hair" d="M423 221.7 L449.2 259" />
+              <path class="line bun-hair" d="M449.2 259 L478.6 200.5" />
+              <path class="line bun-hair" d="M449.2 259 L521.8 253.1" />
+              <path class="line bun-hair" d="M478.6 200.5 L521.8 253.1" />
+
+              <path class="line bun-hair" d="M443.6 137.1 L541.3 151.2" />
+              <path class="line bun-hair" d="M443.6 137.1 L518.5 172.2" />
+              <path class="line bun-hair" d="M478.6 200.5 L518.5 172.2" />
+              <path class="line bun-hair" d="M518.5 172.2 L541.3 151.2" />
+              <path class="line bun-hair" d="M541.3 151.2 L593.4 165.7" />
+              <path class="line bun-hair" d="M518.5 172.2 L593.4 165.7" />
+              <path class="line bun-hair" d="M518.5 172.2 L539.9 244.5" />
+              <path class="line bun-hair" d="M478.6 200.5 L539.9 244.5" />
+              <path class="line bun-hair" d="M539.9 244.5 L521.8 253.1" />
+
+              <path class="line bun-hair" d="M541.3 151.2 L618.6 172.5" />
+              <path class="line bun-hair" d="M593.4 165.7 L618.6 172.5" />
+              <path class="line bun-hair" d="M593.4 165.7 L636.8 194.7" />
+              <path class="line bun-hair" d="M618.6 172.5 L636.8 194.7" />
+              <path class="line bun-hair" d="M518.5 172.2 L636.8 194.7" />
+              <path class="line bun-hair" d="M539.9 244.5 L636.8 194.7" />
+              <path class="line bun-hair" d="M539.9 244.5 L600.4 254.7" />
+              <path class="line bun-hair" d="M600.4 254.7 L636.8 194.7" />
+              <path class="line bun-hair" d="M600.4 254.7 L605.5 274.6" />
+              <path class="line bun-hair" d="M605.5 274.6 L521.8 253.1" />
+              <path class="line bun-hair" d="M605.5 274.6 L568.7 295" />
+              <path class="line bun-hair" d="M521.8 253.1 L568.7 295" />
+              <path class="line bun-hair" d="M449.2 259 L568.7 295" />
+
+              <path class="line bun-hair" d="M618.6 172.5 L698.2 193.9" />
+              <path class="line bun-hair" d="M636.8 194.7 L698.2 193.9" />
+              <path class="line bun-hair" d="M636.8 194.7 L675.1 214.7" />
+              <path class="line bun-hair" d="M675.1 214.7 L698.2 193.9" />
+              <path class="line bun-hair" d="M675.1 214.7 L729.8 209" />
+              <path class="line bun-hair" d="M698.2 193.9 L729.8 209" />
+              <path class="line bun-hair" d="M729.8 209 L750.6 208" />
+              <path class="line bun-hair" d="M729.8 209 L750.6 277.4" />
+              <path class="line bun-hair" d="M750.6 208 L750.6 277.4" />
+
+              <path class="line bun-hair" d="M675.1 214.7 L677.7 249.6" />
+              <path class="line bun-hair" d="M677.7 249.6 L729.8 209" />
+              <path class="line bun-hair" d="M677.7 249.6 L730.1 289.1" />
+              <path class="line bun-hair" d="M730.1 289.1 L750.6 277.4" />
+              <path class="line bun-hair" d="M677.7 249.6 L702 295.3" />
+              <path class="line bun-hair" d="M702 295.3 L730.1 289.1" />
+
+              <path class="line bun-hair" d="M605.5 274.6 L669.7 273" />
+              <path class="line bun-hair" d="M669.7 273 L677.7 249.6" />
+              <path class="line bun-hair" d="M605.5 274.6 L641 295" />
+              <path class="line bun-hair" d="M641 295 L669.7 273" />
+              <path class="line bun-hair" d="M641 295 L702 295.3" />
+              <path class="line bun-hair" d="M669.7 273 L702 295.3" />
+              <path class="line bun-hair" d="M568.7 295 L641 295" />
+
+              <!-- dashed -->
+              <path
+                class="line bun-dash"
+                d="M230.9 172.7 L287 154.3 L347.3 183.1 L350.5 217.5 L321.7 219.6 L267.1 204.6 L230.9 187.8 Z"
+              />
+              <path
+                class="line bun-dash"
+                d="M390.5 146.3 L425.5 137 L468.7 158.2 L443.6 168.5 Z"
+              />
+              <path
+                class="line bun-dash"
+                d="M386.9 221.4 L423.3 215.7 L472.5 238.8 L448.9 259 L380.5 250.4 Z"
+              />
+              <path
+                class="line bun-dash"
+                d="M517.9 193.2 L594.7 183.3 L678.4 215.2 L602.6 254.1 L540.3 244.5 Z"
+              />
+            </g>
+            <g class="vertical-connectors">
+              <path class="line connector" d="M190 206 L190 790" />
+              <path class="line connector" d="M255 242 L255 825" />
+              <path class="line connector" d="M385 123 L385 836" />
+              <path class="line connector" d="M455 287 L455 870" />
+              <path class="line connector" d="M570 295 L570 828" />
+              <path class="line connector" d="M705 295 L705 802" />
+              <path class="line connector" d="M751 208 L751 790" />
+            </g>
+            <!-- floating island 1 -->
+            <g class="layer layer-a">
+              <path
+                class="line mid island-surface"
+                d="M92.8 387.6 L356.3 272.8 L806.9 357.8 L539.1 476.8 Z"
+              />
+
+              <path class="hanging-curve" d="M312 358 C316 405 330 455 350 512" />
+              <path class="hanging-curve" d="M386 334 C390 396 403 455 425 520" />
+              <path class="hanging-curve" d="M512 362 C504 418 506 476 522 540" />
+              <path class="hanging-curve" d="M580 380 C568 430 570 480 590 535" />
+              <path class="hanging-curve" d="M662 360 C646 412 642 462 655 515" />
+              <path class="hanging-curve" d="M724 382 C710 428 704 468 713 506" />
+
+              <circle class="layer-dot" cx="214" cy="365" r="1.6" />
+              <circle class="layer-dot" cx="238" cy="340" r="1.3" />
+              <circle class="layer-dot" cx="312" cy="358" r="1.7" />
+              <circle class="layer-dot" cx="386" cy="334" r="1.5" />
+              <circle class="layer-dot" cx="430" cy="395" r="1.3" />
+              <circle class="layer-dot" cx="512" cy="362" r="1.6" />
+              <circle class="layer-dot" cx="580" cy="380" r="1.4" />
+              <circle class="layer-dot" cx="628" cy="342" r="1.2" />
+              <circle class="layer-dot" cx="662" cy="360" r="1.6" />
+              <circle class="layer-dot" cx="724" cy="382" r="1.4" />
+
+              <ellipse class="stone-contact" cx="250" cy="358" rx="27" ry="6" />
+              <path class="stone-side" d="M225 350 L246 357 L273 354 L289 344 L292 355 L271 365 L245 363 Z" />
+              <path class="stone-top" d="M225 350 L243 339 L269 336 L289 344 L273 354 L246 357 Z" />
+              <path class="stone-line" d="M243 339 L259 350 L289 344" />
+
+              <ellipse class="stone-contact" cx="342" cy="399" rx="31" ry="7" />
+              <path class="stone-side" d="M314 392 L338 400 L369 397 L388 386 L392 399 L367 410 L338 408 Z" />
+              <path class="stone-top" d="M314 392 L334 380 L365 376 L388 386 L369 397 L338 400 Z" />
+              <path class="stone-line" d="M334 380 L352 392 L388 386" />
+
+              <ellipse class="stone-contact" cx="455" cy="374" rx="25" ry="6" />
+              <path class="stone-side" d="M433 368 L453 375 L478 372 L493 363 L496 374 L476 383 L452 381 Z" />
+              <path class="stone-top" d="M433 368 L451 358 L475 356 L493 363 L478 372 L453 375 Z" />
+              <path class="stone-line" d="M451 358 L465 368 L493 363" />
+
+              <ellipse class="stone-contact" cx="596" cy="397" rx="32" ry="7" />
+              <path class="stone-side" d="M568 390 L591 400 L624 397 L646 385 L650 398 L623 410 L591 408 Z" />
+              <path class="stone-top" d="M568 390 L591 376 L623 374 L646 385 L624 397 L591 400 Z" />
+              <path class="stone-line" d="M591 376 L609 390 L646 385" />
+
+              <ellipse class="stone-contact" cx="690" cy="374" rx="28" ry="6" />
+              <path class="stone-side" d="M664 367 L687 376 L716 373 L735 362 L739 374 L714 384 L687 383 Z" />
+              <path class="stone-top" d="M664 367 L686 356 L714 354 L735 362 L716 373 L687 376 Z" />
+              <path class="stone-line" d="M686 356 L702 367 L735 362" />
+
+              <path class="stone-side" d="M194 394 L211 399 L228 395 L228 402 L211 407 L194 402 Z" />
+              <path class="stone-top" d="M194 394 L210 388 L228 395 L211 399 Z" />
+
+              <path class="stone-side" d="M239 382 L253 386 L267 383 L267 389 L253 393 L239 388 Z" />
+              <path class="stone-top" d="M239 382 L253 377 L267 383 L253 386 Z" />
+
+              <path class="stone-side" d="M282 386 L294 390 L306 387 L306 392 L294 396 L282 391 Z" />
+              <path class="stone-top" d="M282 386 L294 382 L306 387 L294 390 Z" />
+
+              <path class="stone-side" d="M320 360 L333 364 L347 361 L347 366 L333 370 L320 365 Z" />
+              <path class="stone-top" d="M320 360 L333 356 L347 361 L333 364 Z" />
+
+              <path class="stone-side" d="M356 369 L371 374 L386 370 L386 376 L371 381 L356 375 Z" />
+              <path class="stone-top" d="M356 369 L371 364 L386 370 L371 374 Z" />
+
+              <path class="stone-side" d="M385 352 L399 357 L412 353 L412 359 L398 363 L385 358 Z" />
+              <path class="stone-top" d="M385 352 L399 347 L412 353 L399 357 Z" />
+
+              <path class="stone-side" d="M417 411 L428 415 L438 412 L438 417 L427 421 L417 416 Z" />
+              <path class="stone-top" d="M417 411 L428 407 L438 412 L428 415 Z" />
+
+              <path class="stone-side" d="M468 405 L482 410 L497 406 L497 412 L482 417 L468 411 Z" />
+              <path class="stone-top" d="M468 405 L482 400 L497 406 L482 410 Z" />
+
+              <path class="stone-side" d="M498 356 L511 360 L524 357 L524 362 L511 366 L498 361 Z" />
+              <path class="stone-top" d="M498 356 L511 352 L524 357 L511 360 Z" />
+
+              <path class="stone-side" d="M520 380 L532 385 L545 381 L545 386 L532 391 L520 386 Z" />
+              <path class="stone-top" d="M520 380 L532 376 L545 381 L532 385 Z" />
+
+              <path class="stone-side" d="M547 419 L556 422 L565 420 L565 424 L556 427 L547 423 Z" />
+              <path class="stone-top" d="M547 419 L556 416 L565 420 L556 422 Z" />
+
+              <path class="stone-side" d="M636 366 L650 371 L665 367 L665 373 L650 378 L636 372 Z" />
+              <path class="stone-top" d="M636 366 L650 361 L665 367 L650 371 Z" />
+
+              <path class="stone-side" d="M678 354 L691 359 L704 355 L704 361 L690 365 L678 360 Z" />
+              <path class="stone-top" d="M678 354 L691 350 L704 355 L691 359 Z" />
+
+              <path class="stone-side" d="M704 376 L717 381 L731 377 L731 383 L717 388 L704 382 Z" />
+              <path class="stone-top" d="M704 376 L717 372 L731 377 L717 381 Z" />
+
+              <path class="stone-side" d="M718 362 L729 366 L740 363 L740 368 L729 372 L718 367 Z" />
+              <path class="stone-top" d="M718 362 L729 359 L740 363 L729 366 Z" />
+
+              <path class="stone-side" d="M600 420 L612 424 L624 421 L624 426 L612 430 L600 425 Z" />
+              <path class="stone-top" d="M600 420 L612 416 L624 421 L612 424 Z" />
+            </g>
+
+            <!-- floating island 2 -->
+            <g class="layer layer-b">
+              <path class="line mid" d="M92.8 521.3 L356.3 406.6 L806.9 491.6 L539.1 610.6 Z" />
+              <path class="line thin" d="M92.8 521.3 L539.1 610.6" />
+              <path class="line thin" d="M356.3 406.6 L539.1 610.6" />
+              <path class="line thin" d="M806.9 491.6 L539.1 610.6" />
+              <path class="line thin" d="M215 466 L450 535 L695 485" />
+              <path class="line thin" d="M215 466 L695 485" />
+              <path class="line thin" d="M450 535 L806.9 491.6" />
+
+              <path class="line connector c2" d="M210 500 L210 715" />
+              <path class="line connector c2" d="M450 510 L450 725" />
+              <path class="line connector c2" d="M690 500 L690 715" />
+
+              <path class="root-curve" d="M392 520 C382 566 360 608 336 664" />
+              <path class="root-curve" d="M426 526 C418 584 420 628 410 690" />
+              <path class="root-curve" d="M464 526 C474 582 490 630 512 694" />
+              <path class="root-curve" d="M505 514 C532 570 556 616 588 682" />
+
+              <path
+                class="vegetation-dark"
+                d="M332 506
+                   C318 495 322 480 342 478
+                   C348 462 372 462 381 477
+                   C399 472 413 488 403 502
+                   C417 512 405 529 385 524
+                   C374 538 348 533 349 516
+                   C339 518 331 514 332 506 Z"
+              />
+              <path
+                class="vegetation"
+                d="M388 516
+                   C372 502 380 482 402 485
+                   C411 467 440 470 445 488
+                   C466 483 482 502 469 518
+                   C486 531 469 550 448 542
+                   C435 557 408 549 410 531
+                   C399 532 390 526 388 516 Z"
+              />
+              <path
+                class="vegetation-dark"
+                d="M458 511
+                   C444 498 453 480 472 482
+                   C480 463 508 466 514 485
+                   C535 482 550 502 536 518
+                   C552 531 535 548 515 540
+                   C503 554 477 547 480 530
+                   C466 531 455 523 458 511 Z"
+              />
+              <path
+                class="vegetation"
+                d="M508 498
+                   C498 487 505 474 520 474
+                   C527 459 549 463 552 478
+                   C569 476 581 491 570 504
+                   C582 516 568 529 552 522
+                   C542 533 522 527 524 513
+                   C514 514 506 508 508 498 Z"
+              />
+              <path
+                class="vegetation"
+                d="M374 543
+                   C366 535 371 523 384 524
+                   C391 512 409 515 412 527
+                   C426 526 436 539 427 549
+                   C437 558 425 569 412 564
+                   C404 573 386 568 388 556
+                   C380 557 373 552 374 543 Z"
+              />
+              <path
+                class="vegetation-dark"
+                d="M492 544
+                   C484 535 490 523 504 524
+                   C511 511 530 515 533 528
+                   C548 527 558 541 548 551
+                   C559 561 546 572 532 566
+                   C523 576 505 570 507 558
+                   C498 559 490 553 492 544 Z"
+              />
+
+            </g>
+
+            <!-- architecture / trees layer -->
+            <g class="layer layer-c">
+              <path
+                class="line mid"
+                d="M99.1 667.6 L362.6 552.8 L813.1 637.8 L545.3 756.8 Z"
+              />
+              <path class="line thin" d="M99.1 667.6 L545.3 756.8" />
+              <path class="line thin" d="M362.6 552.8 L545.3 756.8" />
+              <path class="line thin" d="M813.1 637.8 L545.3 756.8" />
+
+              <!-- building -->
+              <path class="line" d="M392 555 L414 735 L476 735 L500 555" />
+              <path class="line" d="M365 735 L510 735" />
+              <path class="line thin" d="M405 585 L492 585" />
+              <path class="line thin" d="M410 625 L497 625" />
+              <path class="line thin" d="M416 668 L502 668" />
+              <path class="line thin" d="M425 555 L442 735" />
+              <path class="line thin" d="M470 555 L455 735" />
+
+              <!-- mountain -->
+              <path class="line" d="M510 735 L610 545 L720 740 Z" />
+              <path class="line thin" d="M610 545 L635 740" />
+              <path class="line thin" d="M570 620 L670 635" />
+              <path class="line thin" d="M540 690 L705 705" />
+
+              <!-- left tree -->
+              <path class="line" d="M270 735 L282 592" />
+              <path
+                class="line"
+                d="M282 592 q-36 -30 -76 2 q28 -58 88 -30 q32 -44 82 12 q-48 -8 -94 16"
+              />
+
+              <!-- right tree -->
+              <path class="line" d="M665 715 L672 570" />
+              <path
+                class="line"
+                d="M672 570 q-34 -30 -72 0 q34 -58 86 -28 q35 -46 84 10 q-52 -5 -98 18"
+              />
+
+              <path class="line thin" d="M320 560 C342 640 352 700 328 762" />
+              <path class="line thin" d="M520 542 C545 622 560 700 535 770" />
+
+              <path class="line connector c3" d="M235 640 L235 820" />
+              <path class="line connector c3" d="M455 620 L455 850" />
+              <path class="line connector c3" d="M675 640 L675 820" />
+            </g>
+
+            <!-- bottom ground -->
+            <g class="layer layer-ground">
+              <path class="line" d="M99.1 788.8 L362.6 674.1 L813.1 759.1 L545.3 878.1 Z" />
+              <path class="line thin" d="M99.1 788.8 L545.3 878.1" />
+              <path class="line thin" d="M362.6 674.1 L545.3 878.1" />
+              <path class="line thin" d="M813.1 759.1 L545.3 878.1" />
+
+              <path
+                class="line thin"
+                d="M210 800 q70 34 148 -3 t155 7 t165 -8"
+              />
+              <path class="line thin" d="M292 835 q92 -45 174 5 t196 -14" />
+
+              <path
+                class="soft-fill"
+                d="M262 782 q50 -36 105 3 q-34 42 -105 -3"
+              />
+              <path
+                class="soft-fill"
+                d="M450 750 q74 -36 138 23 q-72 34 -138 -23"
+              />
+              <path
+                class="soft-fill"
+                d="M365 843 q45 -30 92 6 q-50 32 -92 -6"
+              />
+              <path
+                class="soft-fill"
+                d="M605 807 q58 -32 112 14 q-62 30 -112 -14"
+              />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="outro">Done</section>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+    <script>
+      gsap.registerPlugin(ScrollTrigger);
+
+      gsap.set(".layer-top", { y: 260 });
+      gsap.set(".layer-a", { y: 130 });
+      gsap.set(".layer-b", { y: 0 });
+      gsap.set(".layer-c", { y: -130 });
+      gsap.set(".layer-ground", { y: -260 });
+
+      gsap.set(".connector", {
+        opacity: 0.15,
+      });
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: "#scene",
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 1.2,
+        },
+      });
+
+      tl.to(
+        ".layer-top",
+        {
+          y: -72,
+          ease: "power2.out",
+        },
+        0,
+      );
+
+      tl.to(
+        ".layer-a",
+        {
+          y: -36,
+          ease: "power2.out",
+        },
+        0,
+      );
+
+      tl.to(
+        ".layer-b",
+        {
+          y: 0,
+          ease: "power2.out",
+        },
+        0,
+      );
+
+      tl.to(
+        ".layer-c",
+        {
+          y: 36,
+          ease: "power2.out",
+        },
+        0,
+      );
+
+      tl.to(
+        ".layer-ground",
+        {
+          y: 72,
+          ease: "power2.out",
+        },
+        0,
+      );
+
+      tl.to(
+        ".connector",
+        {
+          opacity: 0.65,
+          ease: "power2.out",
+        },
+        0,
+      );
+    </script>
+  </body>
+</html>
