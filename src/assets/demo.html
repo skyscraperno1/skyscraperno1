@@ -12,8 +12,8 @@
 
       body {
         margin: 0;
-        background: #050505;
-        color: #fff;
+        background: #ffffff;
+        color: #000000;
         font-family: Arial, sans-serif;
       }
 
@@ -36,7 +36,7 @@
         top: 0;
         display: grid;
         place-items: center;
-        overflow: hidden;
+        overflow: visible;
       }
 
       .scene {
@@ -58,7 +58,7 @@
 
       .line {
         fill: none;
-        stroke: #f5f5f5;
+        stroke: #000000;
         stroke-width: 1.15;
         stroke-linecap: round;
         stroke-linejoin: round;
@@ -74,11 +74,11 @@
       }
 
       .fill {
-        fill: #f5f5f5;
+        fill: #000000;
       }
 
       .soft-fill {
-        fill: #f5f5f5;
+        fill: #000000;
         opacity: 0.85;
       }
 
@@ -104,25 +104,42 @@
 
       .vertical-connectors {
         pointer-events: none;
+        position: relative;
+        z-index: 100;
+        isolation: isolate;
       }
 
       .island-surface {
-        fill: #050505;
+        fill: #ffffff;
       }
 
       .stone-top {
-        fill: #f5f5f5;
-        fill-opacity: 0.42;
-        stroke: #f5f5f5;
+        fill: url(#stoneTopPattern);
+        stroke: #000000;
         stroke-width: 0.85;
         stroke-linecap: round;
         stroke-linejoin: round;
       }
 
-      .stone-side {
-        fill: #f5f5f5;
-        fill-opacity: 0.18;
-        stroke: #f5f5f5;
+      .stone-side-1 {
+        fill: url(#stoneSidePattern1);
+        stroke: #000000;
+        stroke-width: 0.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .stone-side-2 {
+        fill: url(#stoneSidePattern2);
+        stroke: #000000;
+        stroke-width: 0.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .stone-side-3 {
+        fill: url(#stoneSidePattern3);
+        stroke: #000000;
         stroke-width: 0.8;
         stroke-linecap: round;
         stroke-linejoin: round;
@@ -130,7 +147,7 @@
 
       .stone-line {
         fill: none;
-        stroke: #f5f5f5;
+        stroke: #000000;
         stroke-width: 0.45;
         opacity: 0.62;
         stroke-linecap: round;
@@ -138,18 +155,18 @@
       }
 
       .stone-contact {
-        fill: #f5f5f5;
-        opacity: 0.1;
+        fill: #000000;
+        opacity: 0.18;
       }
 
       .layer-dot {
-        fill: #f5f5f5;
+        fill: #000000;
         opacity: 0.72;
       }
 
       .hanging-curve {
         fill: none;
-        stroke: #f5f5f5;
+        stroke: #000000;
         stroke-width: 0.9;
         opacity: 0.42;
         stroke-dasharray: 1 3;
@@ -157,18 +174,18 @@
       }
 
       .vegetation {
-        fill: #f5f5f5;
+        fill: #000000;
         fill-opacity: 0.26;
-        stroke: #f5f5f5;
+        stroke: #000000;
         stroke-width: 0.82;
         stroke-linecap: round;
         stroke-linejoin: round;
       }
 
       .vegetation-dark {
-        fill: #f5f5f5;
+        fill: #000000;
         fill-opacity: 0.34;
-        stroke: #f5f5f5;
+        stroke: #000000;
         stroke-width: 0.75;
         stroke-linecap: round;
         stroke-linejoin: round;
@@ -176,15 +193,227 @@
 
       .root-curve {
         fill: none;
-        stroke: #f5f5f5;
-        stroke-width: 0.72;
+        stroke: #000000;
+        stroke-linecap: round;
+        stroke-width: 1;
+        opacity: 0.95;
+      }
+
+      .plant-petal {
+        fill: #000000;
+        fill-opacity: 0.78;
+        stroke: #000000;
+        stroke-width: 0.25;
+      }
+
+      /* The original regular lily field stays in the source for layout history,
+         but this organic island treatment replaces it visually. */
+      .duckweed-field { display: none; }
+
+      .plant-island {
+        fill: #000000;
+        fill-opacity: 0.12;
+        stroke: #000000;
+        stroke-width: 0.9;
+        stroke-linejoin: round;
+      }
+
+      .plant-shore {
+        fill: none;
+        stroke: #000000;
+        stroke-width: 0.62;
+        stroke-dasharray: 1.2 2.4;
         opacity: 0.58;
+      }
+
+      .plant-islands { display: none; }
+      .plant-growth { display: none; }
+      .layer-b > .plant-roots { display: none; }
+
+      .plant-mass {
+        fill: #000000;
+        fill-opacity: 0.86;
+        stroke: #000000;
+        stroke-width: 0.38;
+        stroke-linejoin: round;
+      }
+
+      .plant-mass-vein {
+        fill: none;
+        stroke: #000000;
+        stroke-width: 0.42;
+        opacity: 0.48;
         stroke-linecap: round;
       }
 
-      .bun-main {
-        stroke-width: 1;
-        opacity: 0.95;
+      .plant-masses { display: none; }
+
+      .plant-cluster {
+        opacity: 0.9;
+      }
+
+      .plant-cluster .plant-mass {
+        display: none;
+      }
+
+      .plant-leaf-cluster { display: none; }
+
+      .plant-foliage { }
+
+      .plant-leaf {
+        fill: #000000;
+        fill-opacity: 0.88;
+        stroke: #000000;
+        stroke-width: 0.28;
+        stroke-linejoin: round;
+      }
+
+      .plant-stem, .plant-umbel {
+        fill: none;
+        stroke: #000000;
+        stroke-width: 0.72;
+        stroke-linecap: round;
+        opacity: 0.78;
+      }
+
+      .plant-frond {
+        fill: #000000;
+        fill-opacity: 0.42;
+        stroke: #000000;
+        stroke-width: 0.42;
+        stroke-linejoin: round;
+      }
+
+      .plant-flower { fill: #000000; opacity: 0.8; }
+
+      .plant-petal-big {
+        fill: #000000;
+        fill-opacity: 0.86;
+        stroke: #000000;
+        stroke-width: 0.3;
+      }
+
+      .plant-root {
+        fill: none;
+        stroke: #000000;
+        stroke-width: 1.18;
+        opacity: 0.56;
+        stroke-linecap: round;
+      }
+
+      .plant-root-faint {
+        fill: none;
+        stroke: #000000;
+        stroke-width: 0.82;
+        opacity: 0.38;
+        stroke-linecap: round;
+      }
+
+      .plant-root-node {
+        fill: #000000;
+        opacity: 0.55;
+      }
+
+      .underwater-leaf {
+        fill: #000000;
+        fill-opacity: 0.1;
+        stroke: #000000;
+        stroke-width: 0.72;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        opacity: 0.62;
+      }
+
+      .underwater-leaf-light {
+        fill: #000000;
+        fill-opacity: 0.06;
+        stroke: #000000;
+        stroke-width: 0.58;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        opacity: 0.48;
+      }
+
+      .underwater-vein {
+        fill: none;
+        stroke: #000000;
+        stroke-width: 0.42;
+        opacity: 0.32;
+        stroke-linecap: round;
+      }
+
+      .underwater-root {
+        fill: none;
+        stroke: #000000;
+        stroke-width: 1.15;
+        opacity: 0.68;
+        stroke-linecap: round;
+      }
+
+      .underwater-root-faint {
+        fill: none;
+        stroke: #000000;
+        stroke-width: 0.62;
+        opacity: 0.32;
+        stroke-linecap: round;
+      }
+
+      .underwater-dark {
+        fill: #000000;
+        fill-opacity: 0.46;
+        stroke: #000000;
+        stroke-width: 0.55;
+        opacity: 0.72;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .underwater-dot {
+        fill: #000000;
+        opacity: 0.48;
+      }
+
+      .ground-frame {
+        fill: url(#groundGradient);
+        stroke: #000000;
+        stroke-width: 0.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .ground-grain {
+        fill: url(#groundGrain);
+        opacity: 0.58;
+        mix-blend-mode: multiply;
+      }
+
+      .ground-wash {
+        fill: #000000;
+        opacity: 0.08;
+      }
+
+      .ground-patch {
+        fill: url(#groundCoalGrain);
+        stroke: #000000;
+        stroke-width: 0.65;
+        stroke-linejoin: round;
+      }
+
+      .ground-vein {
+        fill: none;
+        stroke: #ffffff;
+        stroke-width: 0.62;
+        opacity: 0.58;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .ground-scratch {
+        fill: none;
+        stroke: #000000;
+        stroke-width: 0.42;
+        opacity: 0.28;
+        stroke-linecap: round;
       }
 
       .bun-thin {
@@ -245,6 +474,195 @@
       <div class="sticky">
         <div class="scene">
           <svg viewBox="0 0 900 900">
+            <defs>
+              <pattern
+                id="stoneTopPattern"
+                patternUnits="userSpaceOnUse"
+                width="6"
+                height="6"
+              >
+                <rect width="6" height="6" fill="#f6f6f6" />
+                <circle cx="1" cy="1.5" r="0.45" fill="#b0b0b0" />
+                <circle cx="4" cy="2.8" r="0.55" fill="#bcbcbc" />
+                <circle cx="2.5" cy="4.5" r="0.4" fill="#c4c4c4" />
+                <circle cx="5" cy="5" r="0.35" fill="#a6a6a6" />
+                <circle cx="0.5" cy="4" r="0.3" fill="#b8b8b8" />
+              </pattern>
+
+              <pattern
+                id="stoneSidePattern1"
+                patternUnits="userSpaceOnUse"
+                width="5"
+                height="5"
+              >
+                <rect width="5" height="5" fill="#a8a8a8" />
+                <circle cx="1" cy="1" r="0.5" fill="#4a4a4a" />
+                <circle cx="3.2" cy="1.8" r="0.45" fill="#5a5a5a" />
+                <circle cx="2" cy="3.5" r="0.55" fill="#3a3a3a" />
+                <circle cx="4" cy="3.8" r="0.4" fill="#5f5f5f" />
+                <circle cx="0.6" cy="4.5" r="0.35" fill="#2a2a2a" />
+                <circle cx="3.8" cy="4.6" r="0.3" fill="#4a4a4a" />
+              </pattern>
+
+              <pattern
+                id="stoneSidePattern2"
+                patternUnits="userSpaceOnUse"
+                width="5"
+                height="5"
+              >
+                <rect width="5" height="5" fill="#787878" />
+                <circle cx="1" cy="1" r="0.5" fill="#1a1a1a" />
+                <circle cx="3.2" cy="1.8" r="0.45" fill="#2a2a2a" />
+                <circle cx="2" cy="3.5" r="0.55" fill="#0a0a0a" />
+                <circle cx="4" cy="3.8" r="0.4" fill="#2f2f2f" />
+                <circle cx="0.6" cy="4.5" r="0.35" fill="#1a1a1a" />
+                <circle cx="3.8" cy="4.6" r="0.3" fill="#2a2a2a" />
+              </pattern>
+
+              <pattern
+                id="stoneSidePattern3"
+                patternUnits="userSpaceOnUse"
+                width="5"
+                height="5"
+              >
+                <rect width="5" height="5" fill="#cccccc" />
+                <circle cx="1" cy="1" r="0.5" fill="#6a6a6a" />
+                <circle cx="3.2" cy="1.8" r="0.45" fill="#7a7a7a" />
+                <circle cx="2" cy="3.5" r="0.55" fill="#5a5a5a" />
+                <circle cx="4" cy="3.8" r="0.4" fill="#7f7f7f" />
+                <circle cx="0.6" cy="4.5" r="0.35" fill="#4a4a4a" />
+                <circle cx="3.8" cy="4.6" r="0.3" fill="#6a6a6a" />
+              </pattern>
+
+              <linearGradient
+                id="groundGradient"
+                x1="170"
+                y1="700"
+                x2="735"
+                y2="850"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop offset="0" stop-color="#e3e3e3" />
+                <stop offset="0.45" stop-color="#fafafa" />
+                <stop offset="1" stop-color="#d0d0d0" />
+              </linearGradient>
+
+              <pattern
+                id="groundGrain"
+                patternUnits="userSpaceOnUse"
+                width="11"
+                height="11"
+              >
+                <rect width="11" height="11" fill="transparent" />
+                <circle cx="1.1" cy="1.4" r="0.34" fill="#000000" />
+                <circle cx="3.4" cy="2.8" r="0.22" fill="#000000" />
+                <circle cx="7.6" cy="1.8" r="0.42" fill="#000000" />
+                <circle cx="9.6" cy="4.6" r="0.26" fill="#000000" />
+                <circle cx="2.2" cy="6.7" r="0.46" fill="#000000" />
+                <circle cx="5.6" cy="8.2" r="0.27" fill="#000000" />
+                <circle cx="8.1" cy="9.4" r="0.38" fill="#000000" />
+              </pattern>
+
+              <pattern
+                id="groundCoalGrain"
+                patternUnits="userSpaceOnUse"
+                width="7"
+                height="7"
+              >
+                <rect width="7" height="7" fill="#111111" />
+                <circle cx="1" cy="1.3" r="0.45" fill="#4e4e4e" />
+                <circle cx="4.3" cy="1.6" r="0.28" fill="#bcbcbc" />
+                <circle cx="2.6" cy="4.4" r="0.5" fill="#656565" />
+                <circle cx="5.7" cy="5.2" r="0.34" fill="#e8e8e8" />
+              </pattern>
+
+              <mask id="groundCutoutMask" maskUnits="userSpaceOnUse">
+                <rect width="900" height="900" fill="#000000" />
+                <path
+                  fill="#ffffff"
+                  d="M99.1 788.8 L362.6 674.1 L813.1 759.1 L545.3 878.1 Z"
+                />
+                <path
+                  fill="#000000"
+                  d="M148 800
+                    C132 790 140 770 166 772
+                    C176 758 210 760 218 782
+                    C242 774 266 786 256 802
+                    C268 810 250 818 228 810
+                    C212 818 182 812 188 800
+                    C168 808 154 808 148 800 Z"
+                />
+                <path
+                  fill="#000000"
+                  d="M266 822
+                    C248 808 264 792 294 794
+                    C310 776 350 782 356 806
+                    C386 798 410 814 400 830
+                    C412 838 392 848 364 836
+                    C338 848 304 838 314 820
+                    C294 828 274 830 266 822 Z"
+                />
+                <path
+                  fill="#000000"
+                  d="M404 790
+                    C382 774 398 748 428 752
+                    C444 726 488 734 492 762
+                    C524 754 554 776 540 802
+                    C560 818 536 844 504 832
+                    C480 850 440 836 450 810
+                    C430 816 414 808 404 790 Z"
+                />
+                <path
+                  fill="#000000"
+                  d="M562 814
+                    C546 800 558 780 586 782
+                    C600 766 636 770 644 792
+                    C670 786 692 802 680 818
+                    C692 828 672 834 650 824
+                    C628 834 596 826 604 812
+                    C584 820 568 822 562 814 Z"
+                />
+                <path
+                  fill="#000000"
+                  d="M666 774
+                    C650 762 660 742 684 744
+                    C696 728 724 734 728 752
+                    C750 750 764 766 754 782
+                    C738 798 696 798 698 776
+                    C684 784 672 782 666 774 Z"
+                />
+                <path
+                  fill="#000000"
+                  d="M214 772
+                    C204 762 212 746 230 748
+                    C240 734 266 740 266 756
+                    C282 758 290 774 278 784
+                    C262 794 226 790 230 772
+                    C222 778 216 776 214 772 Z"
+                />
+                <path
+                  fill="#000000"
+                  d="M510 860
+                    C500 850 508 832 526 834
+                    C536 820 560 826 560 842
+                    C576 844 582 858 570 868
+                    C552 878 520 870 526 854
+                    C518 860 512 858 510 860 Z"
+                />
+              </mask>
+              <clipPath id="layerAClip">
+                <path d="M92.8 387.6 L356.3 272.8 L806.9 357.8 L539.1 476.8 Z" />
+              </clipPath>
+              <clipPath id="layerBClip">
+                <path d="M92.8 521.3 L356.3 406.6 L806.9 491.6 L539.1 610.6 Z" />
+              </clipPath>
+              <clipPath id="layerCClip">
+                <path d="M99.1 667.6 L362.6 552.8 L813.1 637.8 L545.3 756.8 Z" />
+              </clipPath>
+              <clipPath id="groundClip">
+                <path d="M99.1 788.8 L362.6 674.1 L813.1 759.1 L545.3 878.1 Z" />
+              </clipPath>
+            </defs>
             <!-- top bun / mesh stone -->
             <g class="layer layer-top">
               <!-- 外轮廓，只有这一根是 bun-main -->
@@ -378,16 +796,17 @@
               />
             </g>
             <g class="vertical-connectors">
-              <path class="line connector" d="M190 206 L190 790" />
-              <path class="line connector" d="M255 242 L255 825" />
-              <path class="line connector" d="M385 123 L385 836" />
-              <path class="line connector" d="M455 287 L455 870" />
-              <path class="line connector" d="M570 295 L570 828" />
-              <path class="line connector" d="M705 295 L705 802" />
-              <path class="line connector" d="M751 208 L751 790" />
+              <!-- Each path contains the four gaps between the five moving layers. -->
+              <path class="line connector" data-connector-index="0" />
+              <path class="line connector" data-connector-index="1" />
+              <path class="line connector" data-connector-index="2" />
+              <path class="line connector" data-connector-index="3" />
+              <path class="line connector" data-connector-index="4" />
+              <path class="line connector" data-connector-index="5" />
+              <path class="line connector" data-connector-index="6" />
             </g>
-            <!-- floating island 1 -->
-            <g class="layer layer-a">
+            <!-- floating stone layer-->
+            <g class="layer layer-a" clip-path="url(#layerAClip)">
               <path
                 class="line mid island-surface"
                 d="M92.8 387.6 L356.3 272.8 L806.9 357.8 L539.1 476.8 Z"
@@ -411,238 +830,459 @@
               <circle class="layer-dot" cx="662" cy="360" r="1.6" />
               <circle class="layer-dot" cx="724" cy="382" r="1.4" />
 
-              <ellipse class="stone-contact" cx="250" cy="358" rx="27" ry="6" />
-              <path class="stone-side" d="M225 350 L246 357 L273 354 L289 344 L292 355 L271 365 L245 363 Z" />
+              <path class="stone-side-1" d="M225 350 L246 357 L273 354 L289 344 L292 355 L271 365 L245 363 Z" />
               <path class="stone-top" d="M225 350 L243 339 L269 336 L289 344 L273 354 L246 357 Z" />
-              <path class="stone-line" d="M243 339 L259 350 L289 344" />
-
-              <ellipse class="stone-contact" cx="342" cy="399" rx="31" ry="7" />
-              <path class="stone-side" d="M314 392 L338 400 L369 397 L388 386 L392 399 L367 410 L338 408 Z" />
+              <path class="stone-side-1" d="M314 392 L338 400 L369 397 L388 386 L392 399 L367 410 L338 408 Z" />
               <path class="stone-top" d="M314 392 L334 380 L365 376 L388 386 L369 397 L338 400 Z" />
-              <path class="stone-line" d="M334 380 L352 392 L388 386" />
-
-              <ellipse class="stone-contact" cx="455" cy="374" rx="25" ry="6" />
-              <path class="stone-side" d="M433 368 L453 375 L478 372 L493 363 L496 374 L476 383 L452 381 Z" />
+              <path class="stone-side-1" d="M433 368 L453 375 L478 372 L493 363 L496 374 L476 383 L452 381 Z" />
               <path class="stone-top" d="M433 368 L451 358 L475 356 L493 363 L478 372 L453 375 Z" />
-              <path class="stone-line" d="M451 358 L465 368 L493 363" />
-
-              <ellipse class="stone-contact" cx="596" cy="397" rx="32" ry="7" />
-              <path class="stone-side" d="M568 390 L591 400 L624 397 L646 385 L650 398 L623 410 L591 408 Z" />
+              <path class="stone-side-1" d="M568 390 L591 400 L624 397 L646 385 L650 398 L623 410 L591 408 Z" />
               <path class="stone-top" d="M568 390 L591 376 L623 374 L646 385 L624 397 L591 400 Z" />
-              <path class="stone-line" d="M591 376 L609 390 L646 385" />
-
-              <ellipse class="stone-contact" cx="690" cy="374" rx="28" ry="6" />
-              <path class="stone-side" d="M664 367 L687 376 L716 373 L735 362 L739 374 L714 384 L687 383 Z" />
-              <path class="stone-top" d="M664 367 L686 356 L714 354 L735 362 L716 373 L687 376 Z" />
-              <path class="stone-line" d="M686 356 L702 367 L735 362" />
-
-              <path class="stone-side" d="M194 394 L211 399 L228 395 L228 402 L211 407 L194 402 Z" />
+              <path class="stone-side-1" d="M664 373 L687 382 L716 379 L735 368 L739 380 L714 390 L687 389 Z" />
+              <path class="stone-top" d="M664 373 L686 362 L714 360 L735 368 L716 379 L687 382 Z" />
+              <path class="stone-side-1" d="M194 395 L228 395 L228 402 L211 407 L194 402 Z" />
               <path class="stone-top" d="M194 394 L210 388 L228 395 L211 399 Z" />
-
-              <path class="stone-side" d="M239 382 L253 386 L267 383 L267 389 L253 393 L239 388 Z" />
+              <path class="stone-side-1" d="M239 383 L267 383 L267 389 L253 393 L239 388 Z" />
               <path class="stone-top" d="M239 382 L253 377 L267 383 L253 386 Z" />
-
-              <path class="stone-side" d="M282 386 L294 390 L306 387 L306 392 L294 396 L282 391 Z" />
+              <path class="stone-side-1" d="M282 386 L306 387 L306 392 L294 396 L282 391 Z" />
               <path class="stone-top" d="M282 386 L294 382 L306 387 L294 390 Z" />
-
-              <path class="stone-side" d="M320 360 L333 364 L347 361 L347 366 L333 370 L320 365 Z" />
+              <path class="stone-side-1" d="M320 361 L347 361 L347 366 L333 370 L320 365 Z" />
               <path class="stone-top" d="M320 360 L333 356 L347 361 L333 364 Z" />
-
-              <path class="stone-side" d="M356 369 L371 374 L386 370 L386 376 L371 381 L356 375 Z" />
+              <path class="stone-side-1" d="M356 370 L386 370 L386 376 L371 381 L356 375 Z" />
               <path class="stone-top" d="M356 369 L371 364 L386 370 L371 374 Z" />
-
-              <path class="stone-side" d="M385 352 L399 357 L412 353 L412 359 L398 363 L385 358 Z" />
+              <path class="stone-side-1" d="M385 353 L412 353 L412 359 L398 363 L385 358 Z" />
               <path class="stone-top" d="M385 352 L399 347 L412 353 L399 357 Z" />
-
-              <path class="stone-side" d="M417 411 L428 415 L438 412 L438 417 L427 421 L417 416 Z" />
+              <path class="stone-side-1" d="M417 412 L438 412 L438 417 L427 421 L417 416 Z" />
               <path class="stone-top" d="M417 411 L428 407 L438 412 L428 415 Z" />
-
-              <path class="stone-side" d="M468 405 L482 410 L497 406 L497 412 L482 417 L468 411 Z" />
+              <path class="stone-side-1" d="M468 406 L497 406 L497 412 L482 417 L468 411 Z" />
               <path class="stone-top" d="M468 405 L482 400 L497 406 L482 410 Z" />
-
-              <path class="stone-side" d="M498 356 L511 360 L524 357 L524 362 L511 366 L498 361 Z" />
+              <path class="stone-side-1" d="M498 357 L524 357 L524 362 L511 366 L498 361 Z" />
               <path class="stone-top" d="M498 356 L511 352 L524 357 L511 360 Z" />
-
-              <path class="stone-side" d="M520 380 L532 385 L545 381 L545 386 L532 391 L520 386 Z" />
+              <path class="stone-side-1" d="M520 381 L545 381 L545 386 L532 391 L520 386 Z" />
               <path class="stone-top" d="M520 380 L532 376 L545 381 L532 385 Z" />
-
-              <path class="stone-side" d="M547 419 L556 422 L565 420 L565 424 L556 427 L547 423 Z" />
-              <path class="stone-top" d="M547 419 L556 416 L565 420 L556 422 Z" />
-
-              <path class="stone-side" d="M636 366 L650 371 L665 367 L665 373 L650 378 L636 372 Z" />
+              <path class="stone-side-1" d="M636 367 L665 367 L665 373 L650 378 L636 372 Z" />
               <path class="stone-top" d="M636 366 L650 361 L665 367 L650 371 Z" />
+              <path class="stone-side-1" d="M678 349 L704 349 L704 355 L690 359 L678 354 Z" />
+              <path class="stone-top" d="M678 348 L691 344 L704 349 L691 353 Z" />
 
-              <path class="stone-side" d="M678 354 L691 359 L704 355 L704 361 L690 365 L678 360 Z" />
-              <path class="stone-top" d="M678 354 L691 350 L704 355 L691 359 Z" />
-
-              <path class="stone-side" d="M704 376 L717 381 L731 377 L731 383 L717 388 L704 382 Z" />
-              <path class="stone-top" d="M704 376 L717 372 L731 377 L717 381 Z" />
-
-              <path class="stone-side" d="M718 362 L729 366 L740 363 L740 368 L729 372 L718 367 Z" />
-              <path class="stone-top" d="M718 362 L729 359 L740 363 L729 366 Z" />
-
-              <path class="stone-side" d="M600 420 L612 424 L624 421 L624 426 L612 430 L600 425 Z" />
+              <path class="stone-side-1" d="M600 421 L624 421 L624 426 L612 430 L600 425 Z" />
               <path class="stone-top" d="M600 420 L612 416 L624 421 L612 424 Z" />
             </g>
 
-            <!-- floating island 2 -->
-            <g class="layer layer-b">
+            <!-- floating plant layer -->
+            <g class="layer layer-b" clip-path="url(#layerBClip)">
               <path class="line mid" d="M92.8 521.3 L356.3 406.6 L806.9 491.6 L539.1 610.6 Z" />
-              <path class="line thin" d="M92.8 521.3 L539.1 610.6" />
-              <path class="line thin" d="M356.3 406.6 L539.1 610.6" />
-              <path class="line thin" d="M806.9 491.6 L539.1 610.6" />
-              <path class="line thin" d="M215 466 L450 535 L695 485" />
-              <path class="line thin" d="M215 466 L695 485" />
-              <path class="line thin" d="M450 535 L806.9 491.6" />
 
-              <path class="line connector c2" d="M210 500 L210 715" />
-              <path class="line connector c2" d="M450 510 L450 725" />
-              <path class="line connector c2" d="M690 500 L690 715" />
+              <g class="duckweed-field" transform="translate(-54 10)">
+              <g class="plant-roots">
+                <path class="plant-root" d="M382 486 C368 544 344 598 318 642" />
+                <path class="plant-root" d="M430 468 C424 534 402 602 376 654" />
+                <path class="plant-root" d="M474 488 C462 546 446 612 432 666" />
+                <path class="plant-root" d="M514 470 C528 540 522 608 506 668" />
+                <path class="plant-root" d="M548 494 C566 552 580 612 592 650" />
+                <path class="plant-root" d="M594 506 C620 552 642 594 662 625" />
+                <path class="plant-root" d="M444 514 C474 568 512 622 548 666" />
+                <path class="plant-root" d="M532 522 C554 574 594 628 624 660" />
+                <path class="plant-root" d="M602 534 C642 572 690 606 724 628" />
+                <path class="plant-root-faint" d="M348 496 C318 538 284 578 250 612" />
+                <path class="plant-root-faint" d="M454 502 C428 566 390 632 352 690" />
+                <path class="plant-root-faint" d="M492 506 C486 574 478 640 470 696" />
+                <path class="plant-root-faint" d="M560 514 C568 580 578 640 585 690" />
+                <path class="plant-root-faint" d="M626 532 C680 566 734 590 782 604" />
+              </g>
 
-              <path class="root-curve" d="M392 520 C382 566 360 608 336 664" />
-              <path class="root-curve" d="M426 526 C418 584 420 628 410 690" />
-              <path class="root-curve" d="M464 526 C474 582 490 630 512 694" />
-              <path class="root-curve" d="M505 514 C532 570 556 616 588 682" />
+              <g class="plant-root-nodes">
+                <circle class="plant-root-node" cx="382" cy="486" r="1.7" />
+                <circle class="plant-root-node" cx="474" cy="488" r="1.8" />
+                <circle class="plant-root-node" cx="548" cy="494" r="1.9" />
+                <circle class="plant-root-node" cx="444" cy="514" r="1.7" />
+                <circle class="plant-root-node" cx="602" cy="534" r="1.6" />
+              </g>
 
-              <path
-                class="vegetation-dark"
-                d="M332 506
-                   C318 495 322 480 342 478
-                   C348 462 372 462 381 477
-                   C399 472 413 488 403 502
-                   C417 512 405 529 385 524
-                   C374 538 348 533 349 516
-                   C339 518 331 514 332 506 Z"
-              />
-              <path
-                class="vegetation"
-                d="M388 516
-                   C372 502 380 482 402 485
-                   C411 467 440 470 445 488
-                   C466 483 482 502 469 518
-                   C486 531 469 550 448 542
-                   C435 557 408 549 410 531
-                   C399 532 390 526 388 516 Z"
-              />
-              <path
-                class="vegetation-dark"
-                d="M458 511
-                   C444 498 453 480 472 482
-                   C480 463 508 466 514 485
-                   C535 482 550 502 536 518
-                   C552 531 535 548 515 540
-                   C503 554 477 547 480 530
-                   C466 531 455 523 458 511 Z"
-              />
-              <path
-                class="vegetation"
-                d="M508 498
-                   C498 487 505 474 520 474
-                   C527 459 549 463 552 478
-                   C569 476 581 491 570 504
-                   C582 516 568 529 552 522
-                   C542 533 522 527 524 513
-                   C514 514 506 508 508 498 Z"
-              />
-              <path
-                class="vegetation"
-                d="M374 543
-                   C366 535 371 523 384 524
-                   C391 512 409 515 412 527
-                   C426 526 436 539 427 549
-                   C437 558 425 569 412 564
-                   C404 573 386 568 388 556
-                   C380 557 373 552 374 543 Z"
-              />
-              <path
-                class="vegetation-dark"
-                d="M492 544
-                   C484 535 490 523 504 524
-                   C511 511 530 515 533 528
-                   C548 527 558 541 548 551
-                   C559 561 546 572 532 566
-                   C523 576 505 570 507 558
-                   C498 559 490 553 492 544 Z"
-              />
+              <g class="lily-cluster" transform="translate(382 486) rotate(8) scale(2.85 1.22)">
+                <ellipse class="plant-petal" cx="-13" cy="-1" rx="2.8" ry="1.5" transform="rotate(-24 -13 -1)" />
+                <ellipse class="plant-petal" cx="-8" cy="-5" rx="3.4" ry="1.8" transform="rotate(18 -8 -5)" />
+                <ellipse class="plant-petal-big" cx="-1" cy="-2" rx="5.8" ry="2.8" transform="rotate(-8 -1 -2)" />
+                <ellipse class="plant-petal-big" cx="5" cy="-3" rx="5" ry="2.5" transform="rotate(31 5 -3)" />
+                <ellipse class="plant-petal" cx="12" cy="-1" rx="3" ry="1.5" transform="rotate(-35 12 -1)" />
+                <ellipse class="plant-petal" cx="7" cy="3" rx="3.4" ry="1.7" transform="rotate(12 7 3)" />
+                <ellipse class="plant-petal" cx="-3" cy="4" rx="3.6" ry="1.8" transform="rotate(28 -3 4)" />
+                <ellipse class="plant-petal" cx="-11" cy="2" rx="2.7" ry="1.4" transform="rotate(-14 -11 2)" />
+              </g>
 
+              <g class="lily-cluster" transform="translate(430 468) rotate(31) scale(1.32 1.92)">
+                <ellipse class="plant-petal" cx="-4" cy="-12" rx="2.8" ry="1.4" transform="rotate(14 -4 -12)" />
+                <ellipse class="plant-petal" cx="1" cy="-7" rx="3.8" ry="1.9" transform="rotate(-31 1 -7)" />
+                <ellipse class="plant-petal-big" cx="-1" cy="-1" rx="5.6" ry="2.8" transform="rotate(6 -1 -1)" />
+                <ellipse class="plant-petal-big" cx="4" cy="4" rx="4.8" ry="2.4" transform="rotate(34 4 4)" />
+                <ellipse class="plant-petal" cx="-2" cy="8" rx="3.4" ry="1.7" transform="rotate(-18 -2 8)" />
+                <ellipse class="plant-petal" cx="2" cy="13" rx="2.7" ry="1.4" transform="rotate(24 2 13)" />
+                <ellipse class="plant-petal" cx="-6" cy="3" rx="3.1" ry="1.5" transform="rotate(-8 -6 3)" />
+              </g>
+
+              <g class="lily-cluster" transform="translate(474 488) rotate(12) scale(2.28 1.5)">
+                <ellipse class="plant-petal" cx="-13" cy="-4" rx="3" ry="1.5" transform="rotate(-18 -13 -4)" />
+                <ellipse class="plant-petal" cx="-7" cy="-8" rx="3.7" ry="1.8" transform="rotate(27 -7 -8)" />
+                <ellipse class="plant-petal-big" cx="0" cy="-4" rx="6.4" ry="3" transform="rotate(-5 0 -4)" />
+                <ellipse class="plant-petal" cx="7" cy="-8" rx="3.9" ry="1.9" transform="rotate(-37 7 -8)" />
+                <ellipse class="plant-petal" cx="14" cy="-1" rx="3.5" ry="1.7" transform="rotate(18 14 -1)" />
+                <ellipse class="plant-petal" cx="9" cy="6" rx="3.8" ry="1.8" transform="rotate(-24 9 6)" />
+                <ellipse class="plant-petal-big" cx="1" cy="5" rx="5.2" ry="2.5" transform="rotate(35 1 5)" />
+                <ellipse class="plant-petal" cx="-10" cy="3" rx="3.4" ry="1.7" transform="rotate(-12 -10 3)" />
+                <ellipse class="plant-petal-big" cx="5" cy="0" rx="5.6" ry="2.7" transform="rotate(10 5 0)" />
+              </g>
+
+              <g class="lily-cluster" transform="translate(514 470) rotate(12) scale(1.26 0.98)">
+                <ellipse class="plant-petal" cx="-8" cy="0" rx="4" ry="2.1" transform="rotate(22 -8 0)" />
+                <ellipse class="plant-petal" cx="-4" cy="-4" rx="3.7" ry="1.9" transform="rotate(-22 -4 -4)" />
+                <ellipse class="plant-petal-big" cx="1" cy="-2" rx="4.5" ry="2.2" transform="rotate(8 1 -2)" />
+                <ellipse class="plant-petal" cx="6" cy="-4" rx="3.9" ry="2.1" transform="rotate(35 6 -4)" />
+              </g>
+
+              <g class="lily-cluster" transform="translate(548 494) rotate(12) scale(1.52 2.08)">
+                <ellipse class="plant-petal" cx="-4" cy="-10" rx="3.8" ry="2" transform="rotate(-28 -4 -10)" />
+                <ellipse class="plant-petal" cx="2" cy="-7" rx="3.5" ry="1.8" transform="rotate(18 2 -7)" />
+                <ellipse class="plant-petal-big" cx="0" cy="-2" rx="4.7" ry="2.4" transform="rotate(-4 0 -2)" />
+                <ellipse class="plant-petal" cx="5" cy="2" rx="3.9" ry="2" transform="rotate(33 5 2)" />
+                <ellipse class="plant-petal" cx="0" cy="6" rx="3.8" ry="1.9" transform="rotate(-25 0 6)" />
+                <ellipse class="plant-petal" cx="-4" cy="10" rx="3.4" ry="1.8" transform="rotate(9 -4 10)" />
+                <ellipse class="plant-petal" cx="-5" cy="2" rx="3.6" ry="1.9" transform="rotate(29 -5 2)" />
+              </g>
+
+              <g class="lily-cluster" transform="translate(444 514) rotate(12) scale(1.95 1.22)">
+                <ellipse class="plant-petal" cx="-9" cy="-2" rx="3.9" ry="2" transform="rotate(17 -9 -2)" />
+                <ellipse class="plant-petal" cx="-4" cy="-5" rx="3.6" ry="1.9" transform="rotate(-29 -4 -5)" />
+                <ellipse class="plant-petal-big" cx="1" cy="-2" rx="4.9" ry="2.5" transform="rotate(4 1 -2)" />
+                <ellipse class="plant-petal" cx="7" cy="-3" rx="3.9" ry="1.9" transform="rotate(31 7 -3)" />
+                <ellipse class="plant-petal" cx="10" cy="2" rx="3.8" ry="2" transform="rotate(-18 10 2)" />
+                <ellipse class="plant-petal" cx="3" cy="4" rx="3.6" ry="1.8" transform="rotate(24 3 4)" />
+                <ellipse class="plant-petal" cx="-5" cy="3" rx="3.7" ry="1.9" transform="rotate(-8 -5 3)" />
+              </g>
+
+              <g class="lily-cluster" transform="translate(602 534) rotate(12) scale(2.68 1.08)">
+                <ellipse class="plant-petal" cx="-12" cy="-1" rx="4.1" ry="2.1" transform="rotate(-16 -12 -1)" />
+                <ellipse class="plant-petal" cx="-7" cy="-4" rx="3.6" ry="1.9" transform="rotate(28 -7 -4)" />
+                <ellipse class="plant-petal-big" cx="-1" cy="-2" rx="4.9" ry="2.5" transform="rotate(-2 -1 -2)" />
+                <ellipse class="plant-petal" cx="5" cy="-4" rx="3.9" ry="2" transform="rotate(-34 5 -4)" />
+                <ellipse class="plant-petal" cx="10" cy="-1" rx="4" ry="1.9" transform="rotate(21 10 -1)" />
+                <ellipse class="plant-petal" cx="15" cy="2" rx="3.6" ry="1.8" transform="rotate(-11 15 2)" />
+                <ellipse class="plant-petal" cx="7" cy="4" rx="3.8" ry="1.9" transform="rotate(16 7 4)" />
+                <ellipse class="plant-petal" cx="-5" cy="3" rx="3.5" ry="1.7" transform="rotate(-28 -5 3)" />
+              </g>
+
+              <ellipse class="plant-petal" cx="348" cy="496" rx="5.4" ry="2.1" transform="rotate(23 348 496)" />
+              <ellipse class="plant-petal" cx="362" cy="506" rx="3.4" ry="1.6" transform="rotate(-16 362 506)" />
+              <ellipse class="plant-petal" cx="584" cy="514" rx="3.4" ry="1.5" transform="rotate(31 584 514)" />
+              <ellipse class="plant-petal" cx="626" cy="532" rx="5.4" ry="2" transform="rotate(-24 626 532)" />
+              <ellipse class="plant-petal" cx="646" cy="538" rx="3.6" ry="1.6" transform="rotate(17 646 538)" />
+              <ellipse class="plant-petal" cx="666" cy="544" rx="2.8" ry="1.3" transform="rotate(-9 666 544)" />
+              </g>
+
+              <g class="plant-islands">
+                <path class="plant-island" d="M286 506 C313 490 348 486 379 492 C402 479 437 477 465 489 C493 481 529 488 548 500 C574 497 607 503 625 518 C610 529 582 535 554 532 C531 544 494 546 468 535 C436 546 398 541 380 529 C348 535 312 529 286 516 Z" />
+                <path class="plant-shore" d="M299 508 C330 500 355 505 378 510 C410 498 442 501 468 510 C504 500 535 506 557 516 C584 509 602 516 613 521" />
+                <path class="plant-island" d="M617 534 C642 521 673 520 697 530 C720 525 754 531 771 542 C754 552 730 556 707 551 C681 561 647 555 626 546 Z" />
+                <path class="plant-shore" d="M630 540 C655 535 674 541 696 543 C721 537 746 543 758 546" />
+              </g>
+              <g class="plant-roots">
+                <path class="plant-root" d="M331 516 C322 557 310 602 289 646 C277 672 263 689 249 710" />
+                <path class="plant-root" d="M382 528 C379 566 365 611 346 656 C338 676 337 698 339 719" />
+                <path class="plant-root" d="M433 533 C440 578 438 626 427 675 C421 701 418 720 421 743" />
+                <path class="plant-root" d="M487 536 C501 579 518 623 540 664 C555 693 561 719 560 743" />
+                <path class="plant-root" d="M549 530 C574 566 602 601 631 632 C649 651 667 675 678 701" />
+                <path class="plant-root" d="M670 547 C680 582 696 614 720 645 C737 668 750 688 758 710" />
+                <path class="plant-root-faint" d="M354 524 C346 566 334 596 314 628" />
+                <path class="plant-root-faint" d="M459 534 C468 574 480 607 498 638" />
+                <path class="plant-root-faint" d="M524 535 C541 577 560 610 583 638" />
+              </g>
+              <g class="plant-growth">
+                <path class="plant-stem" d="M345 509 C340 490 342 469 352 448 M400 506 C400 480 407 453 419 430 M455 510 C458 474 469 447 481 421 M510 512 C520 483 537 458 554 439 M570 516 C583 493 597 474 613 462 M654 539 C662 517 674 497 690 481 M717 541 C731 523 745 509 762 499" />
+                <path class="plant-frond" d="M350 463 C340 457 332 447 333 438 C345 440 354 448 356 458 Z M352 461 C362 451 372 447 379 452 C374 462 365 469 355 470 Z M417 445 C404 440 397 431 398 422 C410 424 421 432 423 441 Z M421 444 C431 433 442 429 450 434 C444 445 434 451 423 452 Z M479 436 C466 430 457 419 458 410 C470 413 480 421 483 432 Z M482 435 C493 423 504 420 512 425 C506 436 496 442 485 443 Z M552 453 C540 447 532 438 534 429 C546 432 556 440 558 449 Z M557 452 C568 442 579 439 585 445 C579 454 570 460 559 460 Z M612 476 C601 470 594 462 595 454 C606 456 616 464 618 473 Z M689 496 C678 490 671 482 672 474 C683 476 693 484 695 493 Z M760 511 C750 505 744 498 745 491 C755 492 765 499 767 507 Z" />
+                <g class="plant-umbel" transform="translate(480 421)"><path d="M0 0 L-10 -13 M0 0 L0 -17 M0 0 L10 -14 M0 0 L15 -5 M0 0 L-15 -5" /><circle class="plant-flower" cx="-10" cy="-13" r="1.7" /><circle class="plant-flower" cx="0" cy="-17" r="1.9" /><circle class="plant-flower" cx="10" cy="-14" r="1.7" /><circle class="plant-flower" cx="15" cy="-5" r="1.4" /><circle class="plant-flower" cx="-15" cy="-5" r="1.4" /></g>
+                <g class="plant-umbel" transform="translate(554 439)"><path d="M0 0 L-8 -11 M0 0 L1 -15 M0 0 L9 -10 M0 0 L13 -2" /><circle class="plant-flower" cx="-8" cy="-11" r="1.4" /><circle class="plant-flower" cx="1" cy="-15" r="1.6" /><circle class="plant-flower" cx="9" cy="-10" r="1.4" /><circle class="plant-flower" cx="13" cy="-2" r="1.2" /></g>
+              </g>
+
+              <g class="plant-foliage" transform="translate(-58 -26)">
+                <g transform="translate(372 522) rotate(-12)">
+                  <ellipse class="plant-leaf" cx="-14" cy="2" rx="9" ry="3.2" transform="rotate(-28 -14 2)" /><ellipse class="plant-leaf" cx="-5" cy="-6" rx="6.5" ry="2.6" transform="rotate(18 -5 -6)" /><ellipse class="plant-leaf" cx="5" cy="-3" rx="10.5" ry="3.8" transform="rotate(-8 5 -3)" /><ellipse class="plant-leaf" cx="14" cy="4" rx="5.5" ry="2.3" transform="rotate(32 14 4)" /><ellipse class="plant-leaf" cx="1" cy="7" rx="7.5" ry="2.7" transform="rotate(-20 1 7)" />
+                </g>
+                <g transform="translate(438 545) rotate(8)">
+                  <ellipse class="plant-leaf" cx="-22" cy="1" rx="12" ry="3.6" transform="rotate(-18 -22 1)" /><ellipse class="plant-leaf" cx="-12" cy="-8" rx="7" ry="2.5" transform="rotate(24 -12 -8)" /><ellipse class="plant-leaf" cx="-2" cy="-4" rx="11" ry="4" transform="rotate(-5 -2 -4)" /><ellipse class="plant-leaf" cx="9" cy="-8" rx="6" ry="2.1" transform="rotate(-34 9 -8)" /><ellipse class="plant-leaf" cx="18" cy="-1" rx="10" ry="3.3" transform="rotate(17 18 -1)" /><ellipse class="plant-leaf" cx="13" cy="8" rx="8" ry="2.8" transform="rotate(-27 13 8)" /><ellipse class="plant-leaf" cx="0" cy="8" rx="12" ry="3.7" transform="rotate(11 0 8)" /><ellipse class="plant-leaf" cx="-12" cy="8" rx="6" ry="2.3" transform="rotate(-12 -12 8)" />
+                </g>
+                <g transform="translate(513 512) rotate(-6)">
+                  <ellipse class="plant-leaf" cx="-14" cy="2" rx="8" ry="2.8" transform="rotate(-20 -14 2)" /><ellipse class="plant-leaf" cx="-5" cy="-6" rx="4.5" ry="1.9" transform="rotate(32 -5 -6)" /><ellipse class="plant-leaf" cx="5" cy="-3" rx="9.5" ry="3.4" transform="rotate(-4 5 -3)" /><ellipse class="plant-leaf" cx="14" cy="4" rx="6.5" ry="2.3" transform="rotate(24 14 4)" /><ellipse class="plant-leaf" cx="1" cy="7" rx="5" ry="2" transform="rotate(-28 1 7)" />
+                </g>
+                <g transform="translate(574 548) rotate(15)">
+                  <ellipse class="plant-leaf" cx="-19" cy="1" rx="10" ry="3.2" transform="rotate(-26 -19 1)" /><ellipse class="plant-leaf" cx="-9" cy="-7" rx="5.5" ry="2.1" transform="rotate(18 -9 -7)" /><ellipse class="plant-leaf" cx="2" cy="-4" rx="12" ry="4.2" transform="rotate(-10 2 -4)" /><ellipse class="plant-leaf" cx="14" cy="-6" rx="4" ry="1.8" transform="rotate(-36 14 -6)" /><ellipse class="plant-leaf" cx="20" cy="2" rx="8" ry="2.7" transform="rotate(18 20 2)" /><ellipse class="plant-leaf" cx="10" cy="9" rx="10.5" ry="3.4" transform="rotate(-22 10 9)" /><ellipse class="plant-leaf" cx="-4" cy="9" rx="6" ry="2.1" transform="rotate(10 -4 9)" />
+                </g>
+                <g transform="translate(640 530) rotate(-14)">
+                  <ellipse class="plant-leaf" cx="-12" cy="1" rx="7" ry="2.5" transform="rotate(-22 -12 1)" /><ellipse class="plant-leaf" cx="-3" cy="-5" rx="4" ry="1.7" transform="rotate(20 -3 -5)" /><ellipse class="plant-leaf" cx="6" cy="-2" rx="8.5" ry="3" transform="rotate(-7 6 -2)" /><ellipse class="plant-leaf" cx="13" cy="5" rx="5" ry="1.9" transform="rotate(25 13 5)" />
+                </g>
+              </g>
+
+              <g class="plant-leaf-cluster">
+                <g transform="translate(350 548) rotate(-10)">
+                  <path class="plant-leaf" d="M0 0 C-8 -5 -13 -11 -10 -16 C-3 -17 4 -11 6 -4 C5 -1 3 0 0 0 Z" />
+                  <path class="plant-leaf" d="M2 0 C7 -8 14 -12 19 -9 C18 -2 11 4 4 5 Z" />
+                  <path class="plant-leaf" d="M-1 3 C-8 2 -16 -1 -17 -6 C-11 -9 -3 -6 2 -1 Z" />
+                  <path class="plant-leaf" d="M4 3 C10 4 16 8 16 13 C9 15 3 10 1 5 Z" />
+                </g>
+                <g transform="translate(405 525) rotate(18) scale(.72)">
+                  <path class="plant-leaf" d="M0 0 C-8 -5 -13 -11 -10 -16 C-3 -17 4 -11 6 -4 C5 -1 3 0 0 0 Z" /><path class="plant-leaf" d="M2 0 C7 -8 14 -12 19 -9 C18 -2 11 4 4 5 Z" /><path class="plant-leaf" d="M-1 3 C-8 2 -16 -1 -17 -6 C-11 -9 -3 -6 2 -1 Z" />
+                </g>
+                <g transform="translate(456 556) rotate(-6) scale(1.35 .8)">
+                  <path class="plant-leaf" d="M0 0 C-8 -5 -13 -11 -10 -16 C-3 -17 4 -11 6 -4 C5 -1 3 0 0 0 Z" /><path class="plant-leaf" d="M2 0 C7 -8 14 -12 19 -9 C18 -2 11 4 4 5 Z" /><path class="plant-leaf" d="M-1 3 C-8 2 -16 -1 -17 -6 C-11 -9 -3 -6 2 -1 Z" /><path class="plant-leaf" d="M4 3 C10 4 16 8 16 13 C9 15 3 10 1 5 Z" />
+                </g>
+                <g transform="translate(520 530) rotate(14) scale(.82)">
+                  <path class="plant-leaf" d="M0 0 C-8 -5 -13 -11 -10 -16 C-3 -17 4 -11 6 -4 C5 -1 3 0 0 0 Z" /><path class="plant-leaf" d="M2 0 C7 -8 14 -12 19 -9 C18 -2 11 4 4 5 Z" /><path class="plant-leaf" d="M-1 3 C-8 2 -16 -1 -17 -6 C-11 -9 -3 -6 2 -1 Z" />
+                </g>
+                <g transform="translate(566 563) rotate(-16) scale(1.25 .7)">
+                  <path class="plant-leaf" d="M0 0 C-8 -5 -13 -11 -10 -16 C-3 -17 4 -11 6 -4 C5 -1 3 0 0 0 Z" /><path class="plant-leaf" d="M2 0 C7 -8 14 -12 19 -9 C18 -2 11 4 4 5 Z" /><path class="plant-leaf" d="M4 3 C10 4 16 8 16 13 C9 15 3 10 1 5 Z" />
+                </g>
+                <g transform="translate(620 540) rotate(12) scale(.7)">
+                  <path class="plant-leaf" d="M0 0 C-8 -5 -13 -11 -10 -16 C-3 -17 4 -11 6 -4 C5 -1 3 0 0 0 Z" /><path class="plant-leaf" d="M2 0 C7 -8 14 -12 19 -9 C18 -2 11 4 4 5 Z" /><path class="plant-leaf" d="M-1 3 C-8 2 -16 -1 -17 -6 C-11 -9 -3 -6 2 -1 Z" />
+                </g>
+              </g>
+
+              <g class="plant-cluster">
+                <path class="plant-mass" transform="translate(348 548) scale(1.6 .72) rotate(-8)" d="M-18 3 C-22 -4 -14 -10 -6 -8 C-2 -17 10 -14 11 -6 C20 -8 25 1 18 7 C12 15 2 11 -4 14 C-11 18 -18 13 -18 3 Z" />
+                <path class="plant-mass" transform="translate(395 524) scale(.72 1.08) rotate(14)" d="M-18 3 C-22 -4 -14 -10 -6 -8 C-2 -17 10 -14 11 -6 C20 -8 25 1 18 7 C12 15 2 11 -4 14 C-11 18 -18 13 -18 3 Z" />
+                <path class="plant-mass" transform="translate(432 558) scale(1.9 .78) rotate(-5)" d="M-18 3 C-22 -4 -14 -10 -6 -8 C-2 -17 10 -14 11 -6 C20 -8 25 1 18 7 C12 15 2 11 -4 14 C-11 18 -18 13 -18 3 Z" />
+                <path class="plant-mass" transform="translate(474 518) scale(.9 .62) rotate(22)" d="M-18 3 C-22 -4 -14 -10 -6 -8 C-2 -17 10 -14 11 -6 C20 -8 25 1 18 7 C12 15 2 11 -4 14 C-11 18 -18 13 -18 3 Z" />
+                <path class="plant-mass" transform="translate(505 550) scale(1.25 1.02) rotate(-18)" d="M-18 3 C-22 -4 -14 -10 -6 -8 C-2 -17 10 -14 11 -6 C20 -8 25 1 18 7 C12 15 2 11 -4 14 C-11 18 -18 13 -18 3 Z" />
+                <path class="plant-mass" transform="translate(541 526) scale(.62 .56) rotate(12)" d="M-18 3 C-22 -4 -14 -10 -6 -8 C-2 -17 10 -14 11 -6 C20 -8 25 1 18 7 C12 15 2 11 -4 14 C-11 18 -18 13 -18 3 Z" />
+                <path class="plant-mass" transform="translate(574 561) scale(1.85 .7) rotate(8)" d="M-18 3 C-22 -4 -14 -10 -6 -8 C-2 -17 10 -14 11 -6 C20 -8 25 1 18 7 C12 15 2 11 -4 14 C-11 18 -18 13 -18 3 Z" />
+                <path class="plant-mass" transform="translate(615 535) scale(.82 .9) rotate(-12)" d="M-18 3 C-22 -4 -14 -10 -6 -8 C-2 -17 10 -14 11 -6 C20 -8 25 1 18 7 C12 15 2 11 -4 14 C-11 18 -18 13 -18 3 Z" />
+                <path class="plant-mass" transform="translate(654 566) scale(1.35 .58) rotate(16)" d="M-18 3 C-22 -4 -14 -10 -6 -8 C-2 -17 10 -14 11 -6 C20 -8 25 1 18 7 C12 15 2 11 -4 14 C-11 18 -18 13 -18 3 Z" />
+                <path class="plant-mass" transform="translate(459 570) scale(.56 .48) rotate(-20)" d="M-18 3 C-22 -4 -14 -10 -6 -8 C-2 -17 10 -14 11 -6 C20 -8 25 1 18 7 C12 15 2 11 -4 14 C-11 18 -18 13 -18 3 Z" />
+                <path class="plant-mass" transform="translate(528 578) scale(.72 .5) rotate(4)" d="M-18 3 C-22 -4 -14 -10 -6 -8 C-2 -17 10 -14 11 -6 C20 -8 25 1 18 7 C12 15 2 11 -4 14 C-11 18 -18 13 -18 3 Z" />
+              </g>
+
+              <g class="plant-masses">
+                <path class="plant-mass" d="M180 548 C174 541 180 533 190 534 C195 526 207 529 208 538 C217 538 220 546 213 552 C205 557 195 552 190 555 C186 558 181 554 180 548 Z" />
+                <path class="plant-mass" d="M226 563 C220 556 226 548 236 550 C240 541 253 544 254 553 C264 553 267 562 259 568 C250 572 242 567 236 570 C231 572 227 568 226 563 Z" />
+                <path class="plant-mass" d="M286 536 C280 529 286 521 296 523 C301 514 313 518 314 527 C324 527 327 536 319 542 C310 547 302 541 296 544 C291 546 287 542 286 536 Z" />
+                <path class="plant-mass" d="M336 568 C330 561 336 553 346 555 C351 546 363 549 364 558 C374 558 377 567 369 573 C360 578 352 572 346 575 C341 577 337 573 336 568 Z" />
+                <path class="plant-mass" d="M392 548 C386 541 392 533 402 535 C407 526 419 529 420 538 C430 538 433 547 425 553 C416 558 408 552 402 555 C397 557 393 553 392 548 Z" />
+                <path class="plant-mass" d="M452 574 C446 567 452 559 462 561 C467 552 479 555 480 564 C490 564 493 573 485 579 C476 584 468 578 462 581 C457 583 453 579 452 574 Z" />
+                <path class="plant-mass" d="M516 540 C510 533 516 525 526 527 C531 518 543 521 544 530 C554 530 557 539 549 545 C540 550 532 544 526 547 C521 549 517 545 516 540 Z" />
+                <path class="plant-mass" d="M574 566 C568 559 574 551 584 553 C589 544 601 547 602 556 C612 556 615 565 607 571 C598 576 590 570 584 573 C579 575 575 571 574 566 Z" />
+                <path class="plant-mass" d="M638 548 C632 541 638 533 648 535 C653 526 665 529 666 538 C676 538 679 547 671 553 C662 558 654 552 648 555 C643 557 639 553 638 548 Z" />
+                <path class="plant-mass" d="M700 575 C694 568 700 560 710 562 C715 553 727 556 728 565 C738 565 741 574 733 580 C724 585 716 579 710 582 C705 584 701 580 700 575 Z" />
+              </g>
             </g>
 
-            <!-- architecture / trees layer -->
-            <g class="layer layer-c">
+            <!-- submerged vegetation layer -->
+            <g class="layer layer-c" clip-path="url(#layerCClip)">
               <path
                 class="line mid"
                 d="M99.1 667.6 L362.6 552.8 L813.1 637.8 L545.3 756.8 Z"
               />
-              <path class="line thin" d="M99.1 667.6 L545.3 756.8" />
-              <path class="line thin" d="M362.6 552.8 L545.3 756.8" />
-              <path class="line thin" d="M813.1 637.8 L545.3 756.8" />
 
-              <!-- building -->
-              <path class="line" d="M392 555 L414 735 L476 735 L500 555" />
-              <path class="line" d="M365 735 L510 735" />
-              <path class="line thin" d="M405 585 L492 585" />
-              <path class="line thin" d="M410 625 L497 625" />
-              <path class="line thin" d="M416 668 L502 668" />
-              <path class="line thin" d="M425 555 L442 735" />
-              <path class="line thin" d="M470 555 L455 735" />
-
-              <!-- mountain -->
-              <path class="line" d="M510 735 L610 545 L720 740 Z" />
-              <path class="line thin" d="M610 545 L635 740" />
-              <path class="line thin" d="M570 620 L670 635" />
-              <path class="line thin" d="M540 690 L705 705" />
-
-              <!-- left tree -->
-              <path class="line" d="M270 735 L282 592" />
               <path
-                class="line"
-                d="M282 592 q-36 -30 -76 2 q28 -58 88 -30 q32 -44 82 12 q-48 -8 -94 16"
+                class="underwater-leaf"
+                d="M184 674
+                  C166 660 174 639 202 636
+                  C214 612 256 612 270 636
+                  C306 624 342 642 336 668
+                  C368 680 354 708 318 712
+                  C298 732 258 728 250 704
+                  C224 718 186 706 194 686
+                  C180 686 172 680 184 674 Z"
+              />
+              <path
+                class="underwater-leaf-light"
+                d="M252 622
+                  C236 608 246 588 270 592
+                  C286 574 322 582 326 606
+                  C352 608 362 632 342 646
+                  C326 666 284 660 284 632
+                  C270 636 258 632 252 622 Z"
+              />
+              <path
+                class="underwater-leaf"
+                d="M514 626
+                  C492 610 504 586 532 590
+                  C552 568 602 576 612 606
+                  C648 602 676 626 658 652
+                  C680 672 652 706 620 692
+                  C596 716 548 702 560 670
+                  C528 680 496 654 514 626 Z"
+              />
+              <path
+                class="underwater-leaf-light"
+                d="M596 688
+                  C578 672 590 650 616 654
+                  C636 636 670 648 670 674
+                  C690 686 674 712 646 710
+                  C626 728 588 714 600 692 Z"
+              />
+              <path
+                class="underwater-leaf-light"
+                d="M390 610
+                  C376 596 388 578 410 582
+                  C424 566 456 574 460 596
+                  C482 600 488 620 470 634
+                  C452 648 416 642 420 618
+                  C404 624 394 620 390 610 Z"
               />
 
-              <!-- right tree -->
-              <path class="line" d="M665 715 L672 570" />
+              <path class="underwater-vein" d="M198 674 C232 662 274 670 318 704" />
+              <path class="underwater-vein" d="M222 650 C250 666 270 684 288 714" />
+              <path class="underwater-vein" d="M266 632 C276 654 278 680 268 706" />
+              <path class="underwater-vein" d="M526 626 C568 618 612 634 650 668" />
+              <path class="underwater-vein" d="M562 600 C586 628 596 660 592 692" />
+              <path class="underwater-vein" d="M602 674 C626 684 646 696 662 708" />
+              <path class="underwater-vein" d="M406 610 C430 614 450 624 468 636" />
+
+              <path class="underwater-leaf-light" d="M336 636 C348 626 370 632 374 644 C362 656 342 652 336 636 Z" />
+              <path class="underwater-leaf-light" d="M424 672 C436 660 458 664 464 678 C452 690 430 686 424 672 Z" />
+              <path class="underwater-leaf-light" d="M666 626 C680 616 704 622 708 636 C694 648 674 642 666 626 Z" />
+              <path class="underwater-leaf-light" d="M684 698 C698 686 720 690 724 704 C710 718 690 712 684 698 Z" />
+              <path class="underwater-leaf-light" d="M466 614 C474 608 488 610 492 618 C484 626 470 624 466 614 Z" />
+
+              <path class="underwater-root" d="M292 556 C284 606 270 658 246 724" />
+              <path class="underwater-root" d="M324 556 C326 612 318 664 306 732" />
+              <path class="underwater-root" d="M404 560 C398 614 384 668 362 736" />
+              <path class="underwater-root" d="M458 560 C458 616 464 672 448 742" />
+              <path class="underwater-root" d="M526 568 C516 622 522 680 506 744" />
+              <path class="underwater-root" d="M588 580 C594 634 606 684 590 742" />
+              <path class="underwater-root" d="M650 596 C656 640 664 690 646 734" />
+              <path class="underwater-root-faint" d="M244 584 C232 628 224 674 206 722" />
+              <path class="underwater-root-faint" d="M370 566 C362 618 352 670 342 724" />
+              <path class="underwater-root-faint" d="M490 568 C498 624 490 680 476 728" />
+              <path class="underwater-root-faint" d="M626 590 C640 632 644 680 636 724" />
+
               <path
-                class="line"
-                d="M672 570 q-34 -30 -72 0 q34 -58 86 -28 q35 -46 84 10 q-52 -5 -98 18"
+                class="underwater-dark"
+                d="M430 642
+                  C420 632 430 618 446 620
+                  C452 606 476 610 478 624
+                  C494 626 502 642 488 652
+                  C500 666 476 678 462 668
+                  C446 674 424 660 434 648 Z"
               />
+              <path
+                class="underwater-dark"
+                d="M520 744
+                  C510 734 518 722 532 724
+                  C540 710 560 716 560 730
+                  C574 732 578 746 566 754
+                  C554 762 530 758 520 744 Z"
+              />
+              <path class="underwater-dark" d="M642 716 C658 710 678 716 682 728 C666 738 642 732 642 716 Z" />
+              <path class="underwater-dark" d="M444 720 C456 714 474 718 480 728 C466 738 446 734 444 720 Z" />
 
-              <path class="line thin" d="M320 560 C342 640 352 700 328 762" />
-              <path class="line thin" d="M520 542 C545 622 560 700 535 770" />
-
-              <path class="line connector c3" d="M235 640 L235 820" />
-              <path class="line connector c3" d="M455 620 L455 850" />
-              <path class="line connector c3" d="M675 640 L675 820" />
+              <circle class="underwater-dot" cx="318" cy="620" r="1.6" />
+              <circle class="underwater-dot" cx="372" cy="650" r="1.4" />
+              <circle class="underwater-dot" cx="506" cy="612" r="1.5" />
+              <circle class="underwater-dot" cx="642" cy="664" r="1.6" />
+              <circle class="underwater-dot" cx="705" cy="682" r="1.3" />
             </g>
 
             <!-- bottom ground -->
-            <g class="layer layer-ground">
-              <path class="line" d="M99.1 788.8 L362.6 674.1 L813.1 759.1 L545.3 878.1 Z" />
+            <g class="layer layer-ground" clip-path="url(#groundClip)">
+              <path
+                class="ground-frame"
+                mask="url(#groundCutoutMask)"
+                d="M99.1 788.8 L362.6 674.1 L813.1 759.1 L545.3 878.1 Z"
+              />
+              <path
+                class="ground-grain"
+                mask="url(#groundCutoutMask)"
+                d="M99.1 788.8 L362.6 674.1 L813.1 759.1 L545.3 878.1 Z"
+              />
+
+              <path
+                class="ground-wash"
+                mask="url(#groundCutoutMask)"
+                d="M132 792
+                  C244 740 354 712 456 718
+                  C526 720 622 746 758 770
+                  L545.3 878.1
+                  C404 850 262 826 132 792 Z"
+              />
+
               <path class="line thin" d="M99.1 788.8 L545.3 878.1" />
               <path class="line thin" d="M362.6 674.1 L545.3 878.1" />
               <path class="line thin" d="M813.1 759.1 L545.3 878.1" />
+              <path class="ground-scratch" d="M188 777 C270 752 320 734 390 732" />
+              <path class="ground-scratch" d="M286 842 C370 818 440 810 510 822" />
+              <path class="ground-scratch" d="M584 755 C648 762 692 778 736 792" />
 
               <path
-                class="line thin"
-                d="M210 800 q70 34 148 -3 t155 7 t165 -8"
+                class="ground-patch"
+                d="M148 800
+                  C132 790 140 770 166 772
+                  C176 758 210 760 218 782
+                  C242 774 266 786 256 802
+                  C268 810 250 818 228 810
+                  C212 818 182 812 188 800
+                  C168 808 154 808 148 800 Z"
               />
-              <path class="line thin" d="M292 835 q92 -45 174 5 t196 -14" />
+              <path
+                class="ground-patch"
+                d="M266 822
+                  C248 808 264 792 294 794
+                  C310 776 350 782 356 806
+                  C386 798 410 814 400 830
+                  C412 838 392 848 364 836
+                  C338 848 304 838 314 820
+                  C294 828 274 830 266 822 Z"
+              />
+              <path
+                class="ground-patch"
+                d="M404 790
+                  C382 774 398 748 428 752
+                  C444 726 488 734 492 762
+                  C524 754 554 776 540 802
+                  C560 818 536 844 504 832
+                  C480 850 440 836 450 810
+                  C430 816 414 808 404 790 Z"
+              />
+              <path
+                class="ground-patch"
+                d="M562 814
+                  C546 800 558 780 586 782
+                  C600 766 636 770 644 792
+                  C670 786 692 802 680 818
+                  C692 828 672 834 650 824
+                  C628 834 596 826 604 812
+                  C584 820 568 822 562 814 Z"
+              />
+              <path
+                class="ground-patch"
+                d="M666 774
+                  C650 762 660 742 684 744
+                  C696 728 724 734 728 752
+                  C750 750 764 766 754 782
+                  C738 798 696 798 698 776
+                  C684 784 672 782 666 774 Z"
+              />
+              <path
+                class="ground-patch"
+                d="M214 772
+                  C204 762 212 746 230 748
+                  C240 734 266 740 266 756
+                  C282 758 290 774 278 784
+                  C262 794 226 790 230 772
+                  C222 778 216 776 214 772 Z"
+              />
+              <path
+                class="ground-patch"
+                d="M510 860
+                  C500 850 508 832 526 834
+                  C536 820 560 826 560 842
+                  C576 844 582 858 570 868
+                  C552 878 520 870 526 854
+                  C518 860 512 858 510 860 Z"
+              />
 
-              <path
-                class="soft-fill"
-                d="M262 782 q50 -36 105 3 q-34 42 -105 -3"
-              />
-              <path
-                class="soft-fill"
-                d="M450 750 q74 -36 138 23 q-72 34 -138 -23"
-              />
-              <path
-                class="soft-fill"
-                d="M365 843 q45 -30 92 6 q-50 32 -92 -6"
-              />
-              <path
-                class="soft-fill"
-                d="M605 807 q58 -32 112 14 q-62 30 -112 -14"
-              />
+              <path class="ground-vein" d="M160 800 C180 792 202 792 230 804" />
+              <path class="ground-vein" d="M286 820 C318 810 352 812 388 826" />
+              <path class="ground-vein" d="M424 790 C456 774 492 778 528 804" />
+              <path class="ground-vein" d="M584 812 C614 802 650 804 678 818" />
+              <path class="ground-vein" d="M682 774 C700 764 724 766 744 780" />
             </g>
           </svg>
         </div>
@@ -657,15 +1297,65 @@
     <script>
       gsap.registerPlugin(ScrollTrigger);
 
-      gsap.set(".layer-top", { y: 260 });
-      gsap.set(".layer-a", { y: 130 });
+      const sceneSvg = document.querySelector(".scene svg");
+      [
+        ".layer-ground",
+        ".layer-c",
+        ".layer-b",
+        ".layer-a",
+        ".layer-top",
+        // Paint connectors last so they remain visible across every layer.
+        ".vertical-connectors",
+      ].forEach((selector) => {
+        sceneSvg.appendChild(document.querySelector(selector));
+      });
+
+      gsap.set(".layer-top", { y: 220 });
+      gsap.set(".layer-a", { y: 110 });
       gsap.set(".layer-b", { y: 0 });
-      gsap.set(".layer-c", { y: -130 });
-      gsap.set(".layer-ground", { y: -260 });
+      gsap.set(".layer-c", { y: -110 });
+      gsap.set(".layer-ground", { y: -220 });
 
       gsap.set(".connector", {
         opacity: 0.15,
       });
+
+      const connectorAnchors = [
+        { x: 190, top: 206, aTop: 345, aBottom: 430, bTop: 480, bBottom: 560, cTop: 630, cBottom: 710, groundTop: 775 },
+        { x: 255, top: 242, aTop: 317, aBottom: 402, bTop: 452, bBottom: 570, cTop: 602, cBottom: 735, groundTop: 747 },
+        { x: 385, top: 259, aTop: 278, aBottom: 378, bTop: 413, bBottom: 585, cTop: 557, cBottom: 748, groundTop: 690 },
+        { x: 455, top: 287, aTop: 292, aBottom: 398, bTop: 426, bBottom: 593, cTop: 570, cBottom: 752, groundTop: 708 },
+        { x: 570, top: 295, aTop: 314, aBottom: 463, bTop: 448, bBottom: 592, cTop: 592, cBottom: 746, groundTop: 730 },
+        { x: 705, top: 295, aTop: 339, aBottom: 417, bTop: 476, bBottom: 550, cTop: 618, cBottom: 687, groundTop: 754 },
+        { x: 751, top: 208, aTop: 347, aBottom: 383, bTop: 481, bBottom: 520, cTop: 626, cBottom: 657, groundTop: 764 },
+      ];
+      const connectorPaths = gsap.utils.toArray(".connector");
+
+      function updateConnectorPaths() {
+        const offsets = {
+          top: parseFloat(gsap.getProperty(".layer-top", "y")) || 0,
+          a: parseFloat(gsap.getProperty(".layer-a", "y")) || 0,
+          b: parseFloat(gsap.getProperty(".layer-b", "y")) || 0,
+          c: parseFloat(gsap.getProperty(".layer-c", "y")) || 0,
+          ground: parseFloat(gsap.getProperty(".layer-ground", "y")) || 0,
+        };
+
+        connectorPaths.forEach((path, index) => {
+          const point = connectorAnchors[index];
+          const x = point.x;
+          path.setAttribute(
+            "d",
+            [
+              `M${x} ${point.top + offsets.top} L${x} ${point.aTop + offsets.a}`,
+              `M${x} ${point.aBottom + offsets.a} L${x} ${point.bTop + offsets.b}`,
+              `M${x} ${point.bBottom + offsets.b} L${x} ${point.cTop + offsets.c}`,
+              `M${x} ${point.cBottom + offsets.c} L${x} ${point.groundTop + offsets.ground}`,
+            ].join(" "),
+          );
+        });
+      }
+
+      updateConnectorPaths();
 
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -679,7 +1369,7 @@
       tl.to(
         ".layer-top",
         {
-          y: -72,
+          y: -150,
           ease: "power2.out",
         },
         0,
@@ -688,7 +1378,7 @@
       tl.to(
         ".layer-a",
         {
-          y: -36,
+          y: -75,
           ease: "power2.out",
         },
         0,
@@ -706,7 +1396,7 @@
       tl.to(
         ".layer-c",
         {
-          y: 36,
+          y: 75,
           ease: "power2.out",
         },
         0,
@@ -715,7 +1405,7 @@
       tl.to(
         ".layer-ground",
         {
-          y: 72,
+          y: 150,
           ease: "power2.out",
         },
         0,
@@ -729,6 +1419,8 @@
         },
         0,
       );
+
+      tl.eventCallback("onUpdate", updateConnectorPaths);
     </script>
   </body>
 </html>
