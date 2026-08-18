@@ -12,6 +12,7 @@ import {
   introTitleSwitchScrollMultiplier,
 } from '../../introSectionTiming'
 import { landingScrollTriggers } from '../../scroll/landingScrollTriggers'
+import { beginProgrammaticScroll } from '../../scroll/programmaticScroll'
 
 const firstTitleLines = [
   ['Shipping', 'Ideas,'],
@@ -54,6 +55,7 @@ export function IntroSection({ section }) {
     )
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+    beginProgrammaticScroll()
     window.scrollTo({
       top: target,
       behavior: prefersReducedMotion ? 'auto' : 'smooth',
@@ -81,6 +83,7 @@ export function IntroSection({ section }) {
     )
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+    beginProgrammaticScroll()
     window.scrollTo({
       top: target,
       behavior: prefersReducedMotion ? 'auto' : 'smooth',
@@ -588,7 +591,7 @@ export function IntroSection({ section }) {
         initial="rest"
         whileHover="hover"
         whileFocus="hover"
-        className="absolute bottom-[3.125vw] right-0 z-40 grid size-[100px] place-items-center rounded-full bg-transparent text-[10px] font-semibold uppercase tracking-[0.08em] text-[#111] outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-[#111]/45 focus-visible:ring-offset-4 focus-visible:ring-offset-[#f7f7f5]"
+        className="absolute bottom-[3.125vw] right-0 z-40 grid size-[100px] place-items-center rounded-full bg-transparent text-[10px] font-semibold uppercase tracking-[0.08em] text-[#111] outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-[#111]/45 focus-visible:ring-offset-4 focus-visible:ring-offset-[#f1f1f1]"
       >
         <motion.span
           className="pointer-events-none absolute inset-0 rounded-full border border-[#111]"
@@ -646,7 +649,7 @@ export function IntroSection({ section }) {
             initial="rest"
             whileHover="hover"
             whileFocus="hover"
-            className="flex cursor-pointer items-center justify-between text-left outline-none focus-visible:ring-2 focus-visible:ring-[#111]/35 focus-visible:ring-offset-4 focus-visible:ring-offset-[#f7f7f5]"
+            className="flex cursor-pointer items-center justify-between text-left outline-none focus-visible:ring-2 focus-visible:ring-[#111]/35 focus-visible:ring-offset-4 focus-visible:ring-offset-[#f1f1f1]"
           >
             <span
               data-intro-discover-label

@@ -3,6 +3,7 @@ import { ArrowDown } from 'lucide-react'
 import { motion } from 'motion/react'
 import { gsap } from '@/lib/gsap'
 import { landingScrollTriggers } from '../../scroll/landingScrollTriggers'
+import { beginProgrammaticScroll } from '../../scroll/programmaticScroll'
 import { getWorkImageRevealDistance } from '../../workSectionTiming'
 
 const discoverText = 'DISCOVER'
@@ -25,6 +26,7 @@ export function WorkSection({ section }) {
     )
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+    beginProgrammaticScroll()
     window.scrollTo({
       top: target,
       behavior: prefersReducedMotion ? 'auto' : 'smooth',
@@ -53,6 +55,13 @@ export function WorkSection({ section }) {
       })
 
       timeline.to({}, { duration: 1 })
+
+      const exitContent = gsap.utils.toArray('[data-work-exit-content]', sectionElement)
+      const profileSection = document.getElementById('profile')
+      if (profileSection && exitContent.length) {
+        gsap.set(exitContent, { filter: 'blur(0px)' })
+        gsap.to(exitContent, { filter: 'blur(12px)', ease: 'none', scrollTrigger: landingScrollTriggers.config('profile', { id: 'work-content-exit-blur', trigger: profileSection, start: 'top bottom', end: 'top top', scrub: true, invalidateOnRefresh: true }) })
+      }
     }, sectionElement)
 
     const refreshFrame = requestAnimationFrame(() => {
@@ -69,10 +78,10 @@ export function WorkSection({ section }) {
     <section
       ref={sectionRef}
       id={section.id}
-      className="relative mx-auto grid h-screen w-full max-w-[93.75vw] grid-cols-1 overflow-visible border-b border-[#111]/12 bg-transparent px-5 pt-24 pb-[3.125vw] sm:px-8 lg:grid-cols-[minmax(360px,0.72fr)_minmax(420px,1fr)] lg:px-10 lg:pt-26"
+      className="relative mx-auto grid h-screen w-full max-w-[93.75vw] grid-cols-1 overflow-visible bg-transparent px-5 pt-24 pb-[3.125vw] sm:px-8 lg:grid-cols-[minmax(360px,0.72fr)_minmax(420px,1fr)] lg:px-10 lg:pt-26"
     >
       <div className="relative z-30 flex min-h-0 items-end">
-        <h1
+        <h1 data-work-exit-content
           className="mb-[calc(7svh+30px)] text-[clamp(58px,6.2svw,132px)] font-[300] leading-[0.94] tracking-[0] text-[#111] max-below-desktop:text-[3.71429rem] max-below-desktop:leading-[0.98] max-mobile:text-[2.85714rem] max-mobile:leading-[1.02]"
           style={{
             letterSpacing: 0,
@@ -86,7 +95,7 @@ export function WorkSection({ section }) {
 
       <div className="pointer-events-none relative z-10 min-h-0" aria-hidden="true" />
 
-      <div className="absolute bottom-[3.125vw] right-0 z-30 flex w-full flex-col gap-5 sm:w-[min(34vw,626px)]">
+      <div data-work-exit-content className="absolute bottom-[3.125vw] right-0 z-30 flex w-full flex-col gap-5 sm:w-[min(34vw,626px)]">
         <p className="intro-tone-contrast max-w-[620px] text-[clamp(20px,1.35svw,30px)] leading-[1.1538461538] max-below-desktop:text-[1.2857142857rem] max-below-desktop:leading-[1.1538461538] max-mobile:text-[1.1428571429rem] max-mobile:leading-[1.1538461538]">
           Agentic intelligence and predictive intelligence powered by private data
         </p>
@@ -99,7 +108,7 @@ export function WorkSection({ section }) {
             initial="rest"
             whileHover="hover"
             whileFocus="hover"
-            className="flex cursor-pointer items-center justify-between text-left outline-none focus-visible:ring-2 focus-visible:ring-[#111]/35 focus-visible:ring-offset-4 focus-visible:ring-offset-[#f7f7f5]"
+            className="flex cursor-pointer items-center justify-between text-left outline-none focus-visible:ring-2 focus-visible:ring-[#111]/35 focus-visible:ring-offset-4 focus-visible:ring-offset-[#f1f1f1]"
           >
             <span className="relative block overflow-hidden font-semibold uppercase leading-none tracking-[0.04em] text-[#111]/58">
               <span className="sr-only">{discoverText}</span>

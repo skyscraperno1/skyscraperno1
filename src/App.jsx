@@ -68,7 +68,7 @@ function App() {
         })}
       </div>
 
-      <div className="fixed bottom-5 right-5 hidden items-center gap-2 rounded-full border border-[#111]/12 bg-[#f7f7f5]/80 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#111]/56 backdrop-blur-xl md:flex">
+      <div className="fixed bottom-5 right-5 hidden items-center gap-2 rounded-full border border-[#111]/12 bg-[#f1f1f1]/80 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#111]/56 backdrop-blur-xl md:flex">
         <span>{String(Math.max(sectionIndex + 1, 1)).padStart(2, '0')}</span>
         <span className="h-px w-8 bg-[#111]/24" />
         <span>{String(homeSections.length).padStart(2, '0')}</span>

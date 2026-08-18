@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>字母跳动 · Simon Jiang</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #0b0b0b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+    }
+
+    .stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      padding: 1.5rem;
+      position: relative;
+    }
+
+    /* 主容器 — 用于定位和过渡 */
+    .letter-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      min-height: 200px;
+      min-width: 200px;
+    }
+
+    /* 单字母显示 (A~S 阶段) */
+    .letter-single {
+      font-size: clamp(5rem, 20vw, 10rem);
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.20);
+      transition: color 0.25s ease, transform 0.30s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  opacity 0.4s ease;
+      transform: scale(0.85);
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.05);
+      user-select: none;
+      will-change: transform, color, opacity;
+      line-height: 1;
+      position: absolute;
+      opacity: 1;
+    }
+
+    .letter-single.active {
+      color: #ffffff;
+      transform: scale(1.20);
+      text-shadow: 0 0 30px rgba(255, 255, 255, 0.7), 0 0 60px rgba(255, 255, 255, 0.25);
+    }
+
+    .letter-single.done {
+      color: #ffffff;
+      transform: scale(1);
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.35);
+    }
+
+    .letter-single.fade-out {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+
+    /* 最终名字容器 (Simon Jiang) — 初始隐藏 */
+    .name-final {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.15em;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+      position: absolute;
+      white-space: nowrap;
+    }
+
+    .name-final.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .name-final .first-name {
+      font-size: clamp(3rem, 12vw, 6rem);
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 0 30px rgba(255, 255, 255, 0.3), 0 0 60px rgba(255, 255, 255, 0.1);
+      letter-spacing: 0.02em;
+      transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .name-final .last-name {
+      font-size: clamp(3rem, 12vw, 6rem);
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 0 30px rgba(255, 255, 255, 0.3), 0 0 60px rgba(255, 255, 255, 0.1);
+      letter-spacing: 0.02em;
+      opacity: 0;
+      transform: translateX(-30px) scale(0.8);
+      transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .name-final .last-name.slide-in {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+
+    /* 当 last name 滑入时，first name 略微左移 */
+    .name-final.shift-left .first-name {
+      transform: translateX(-0.4em);
+    }
+
+    .progress-hint {
+      position: fixed;
+      bottom: 2.5rem;
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.08);
+      font-size: 0.8rem;
+      letter-spacing: 0.3em;
+      font-weight: 300;
+      pointer-events: none;
+      transition: opacity 1s ease;
+    }
+
+    .progress-hint.hidden {
+      opacity: 0;
+    }
+
+    @media (max-width: 480px) {
+      .letter-container {
+        min-height: 150px;
+        min-width: 120px;
+      }
+      .letter-single {
+        font-size: 4.5rem;
+      }
+      .name-final .first-name,
+      .name-final .last-name {
+        font-size: 2.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="letter-container" id="letterContainer">
+      <!-- 单字母显示 -->
+      <span class="letter-single" id="letterDisplay">A</span>
+
+      <!-- 最终名字 (Simon Jiang) -->
+      <div class="name-final" id="nameFinal">
+        <span class="first-name" id="firstName">Simon</span>
+        <span class="last-name" id="lastName">Jiang</span>
+      </div>
+    </div>
+  </div>
+  <div class="progress-hint" id="progressHint">A · S</div>
+
+  <script>
+    (function() {
+      // ---------- 字母表 A ~ S ----------
+      const LETTERS = [];
+      for (let i = 65; i <= 83; i++) {
+        LETTERS.push(String.fromCharCode(i));
+      }
+
+      // ---------- 速度控制 ----------
+      // 前半段快速，后半段逐渐变慢，到 R 时停顿
+      const BASE_INTERVAL = 280;        // 基础快速间隔
+      const SLOW_DOWN_START = 12;       // 从第几个字母开始减速 (0-based)
+      const MAX_INTERVAL = 700;         // 最慢间隔 (R 处)
+      const R_INDEX = 17;               // R 的索引 (A=0, R=17)
+      const S_INDEX = 18;               // S 的索引
+
+      let currentIndex = 0;
+      let timerId = null;
+      let isComplete = false;
+      let isNameRevealed = false;
+
+      const display = document.getElementById('letterDisplay');
+      const nameFinal = document.getElementById('nameFinal');
+      const firstName = document.getElementById('firstName');
+      const lastName = document.getElementById('lastName');
+      const progressHint = document.getElementById('progressHint');
+
+      // ---------- 计算当前间隔 (逐渐变慢) ----------
+      function getCurrentInterval(index) {
+        if (index < SLOW_DOWN_START) {
+          return BASE_INTERVAL;
+        }
+        // 从 SLOW_DOWN_START 开始逐渐增加到 MAX_INTERVAL
+        const progress = (index - SLOW_DOWN_START) / (R_INDEX - SLOW_DOWN_START);
+        const eased = progress * progress; // 二次缓入，越来越慢
+        return BASE_INTERVAL + (MAX_INTERVAL - BASE_INTERVAL) * Math.min(eased, 1);
+      }
+
+      // ---------- 重置 ----------
+      function resetAll() {
+        if (timerId) {
+          clearTimeout(timerId);
+          timerId = null;
+        }
+        currentIndex = 0;
+        isComplete = false;
+        isNameRevealed = false;
+
+        // 重置单字母
+        display.textContent = LETTERS[0];
+        display.className = 'letter-single';
+        display.style.opacity = '1';
+        display.style.transform = '';
+
+        // 隐藏最终名字
+        nameFinal.classList.remove('show', 'shift-left');
+        lastName.classList.remove('slide-in');
+        progressHint.classList.remove('hidden');
+
+        // 重置名字内容
+        firstName.textContent = 'Simon';
+        lastName.textContent = 'Jiang';
+      }
+
+      // ---------- 激活字母 ----------
+      function activateLetter(index) {
+        const char = LETTERS[index];
+        display.textContent = char;
+        display.className = 'letter-single active';
+        display.style.opacity = '1';
+      }
+
+      // ---------- 完成字母阶段，准备显示名字 ----------
+      function finishAndRevealName() {
+        if (isComplete) return;
+        isComplete = true;
+
+        if (timerId) {
+          clearTimeout(timerId);
+          timerId = null;
+        }
+
+        // 隐藏进度提示
+        progressHint.classList.add('hidden');
+
+        // 1. S 变成 Simon (在 S 位置加上 imon)
+        // 先让 S 变为 "Simon" 并居中
+        firstName.textContent = 'Simon';
+        display.className = 'letter-single fade-out';
+
+        // 短暂延迟后显示 Simon
+        setTimeout(() => {
+          display.style.display = 'none';
+          nameFinal.classList.add('show');
+          // 确保 first name 可见
+          firstName.style.opacity = '1';
+
+          // 2. 延迟后 Jiang 滑入，把 Simon 往左挤
+          setTimeout(() => {
+            lastName.classList.add('slide-in');
+            nameFinal.classList.add('shift-left');
+
+            // 最终完成
+            isNameRevealed = true;
+          }, 500);
+        }, 400);
+      }
+
+      // ---------- 步进逻辑 ----------
+      function stepForward() {
+        if (isComplete) return;
+
+        // 如果到达 S (最后一个)
+        if (currentIndex >= LETTERS.length - 1) {
+          // 跳动 S
+          activateLetter(currentIndex);
+
+          if (timerId) {
+            clearTimeout(timerId);
+            timerId = null;
+          }
+
+          // S 跳动后停顿，然后进入名字阶段
+          timerId = setTimeout(() => {
+            finishAndRevealName();
+            timerId = null;
+          }, 700); // S 停顿稍长
+          return;
+        }
+
+        // ---------- 正常步进 ----------
+        activateLetter(currentIndex);
+
+        if (timerId) {
+          clearTimeout(timerId);
+          timerId = null;
+        }
+
+        // 计算动态间隔
+        const interval = getCurrentInterval(currentIndex);
+        // 如果是 R，额外停顿
+        let extraDelay = 0;
+        if (currentIndex === R_INDEX) {
+          extraDelay = 400; // R 处额外停顿
+        }
+
+        timerId = setTimeout(() => {
+          currentIndex++;
+          timerId = null;
+          // 如果是 R 之后，再额外延迟一下再继续
+          if (currentIndex === R_INDEX + 1) {
+            // 已经过了 R，继续
+            stepForward();
+          } else {
+            stepForward();
+          }
+        }, interval + extraDelay);
+      }
+
+      // ---------- 启动 ----------
+      function startAnimation() {
+        resetAll();
+        // 确保 display 可见
+        display.style.display = 'block';
+        requestAnimationFrame(() => {
+          stepForward();
+        });
+      }
+
+      // ---------- 双击重置 ----------
+      const stage = document.querySelector('.stage');
+      stage.addEventListener('dblclick', function(e) {
+        e.preventDefault();
+        startAnimation();
+      });
+
+      // 页面加载启动
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', startAnimation);
+      } else {
+        startAnimation();
+      }
+
+      console.log('💡 双击背景可重新播放 (A→S, 最后变为 Simon Jiang)');
+    })();
+  </script>
+</body>
+</html>

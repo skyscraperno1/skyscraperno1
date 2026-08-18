@@ -33,18 +33,18 @@ html {
 body {
   margin: 0;
   font-family: Saans, Inter, sans-serif;
-  background: #f7f7f5;
+  background: #f1f1f1;
   letter-spacing: 0px;
 }
 
 ::selection {
-  color: #f7f7f5;
+  color: #f1f1f1;
   background: #111111;
 }
 
 .intro-tone-contrast {
   color: rgba(17, 17, 17, 0.58);
-  text-shadow: 0 10px 34px rgba(247, 247, 245, 0.86);
+  text-shadow: 0 10px 34px rgba(241, 241, 241, 0.86);
 }
 
 .data-constellation {
@@ -124,7 +124,7 @@ body {
   width: min(52vw, 760px, calc(100svh - 150px));
   aspect-ratio: 1;
   overflow: hidden;
-  background: #f7f7f5;
+  background: #f1f1f1;
   cursor: grab;
   transform: translateY(-50%);
 }

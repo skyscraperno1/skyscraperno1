@@ -8,6 +8,7 @@ import {
 } from '../../introSectionTiming'
 import { getIntroImageMaskFadeCompleteDistance } from '../../introVisualTiming'
 import { landingScrollTriggers } from '../../scroll/landingScrollTriggers'
+import { isProgrammaticScrollActive } from '../../scroll/programmaticScroll'
 import { useAnchoredVisualLayerStyle } from '../useAnchoredVisualLayerStyle'
 import { useBodyLayerPortal } from '../useBodyLayerPortal'
 
@@ -133,6 +134,7 @@ export function LandingCircle({ anchorRef, sectionId, sectionRef }) {
         isRevealAnimating() ||
         Date.now() < scrollInteractionUnlockTime ||
         prefersReducedMotion ||
+        isProgrammaticScrollActive() ||
         scrollDelta === 0
       ) {
         return
@@ -301,6 +303,16 @@ export function LandingCircle({ anchorRef, sectionId, sectionRef }) {
           invalidateOnRefresh: true,
         }),
       })
+
+      const profileSection = document.getElementById('profile')
+      if (profileSection) {
+        gsap.timeline({
+          scrollTrigger: landingScrollTriggers.config('profile', {
+            id: 'landing-circle-work-exit', trigger: profileSection,
+            start: 'top bottom', end: 'top top', scrub: true, invalidateOnRefresh: true,
+          }),
+        }).to(ringReveal, { scale: 0, autoAlpha: 0, ease: 'none' })
+      }
 
       exitMotionTimeline
         .to(

@@ -28,7 +28,7 @@ export function SectionShell({ section, index }) {
             <span>{String(index + 1).padStart(2, '0')}</span>
           </div>
 
-          <div className="relative aspect-[4/5] overflow-hidden border border-[#111]/18 bg-[#f7f7f5]">
+          <div className="relative aspect-[4/5] overflow-hidden border border-[#111]/18 bg-[#f1f1f1]">
             <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(17,17,17,0.08)_1px,transparent_1px)] bg-[length:22px_22px]" />
             <div className={`absolute bottom-0 left-0 h-1/2 w-2/3 ${section.accent}`} />
             <div className="absolute right-8 top-8 h-28 w-28 rounded-full border border-[#111]/24" />

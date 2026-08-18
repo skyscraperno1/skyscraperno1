@@ -36,6 +36,7 @@ const fragmentShaderSource = `
   uniform float u_intensity;
   uniform float u_time;
   uniform float u_work_reveal_progress;
+  uniform float u_work_exit_progress;
   varying vec2 v_uv;
 
   float random(vec2 p) {
@@ -58,6 +59,7 @@ const fragmentShaderSource = `
     vec2 uv = v_uv;
     float introProgress = clamp(u_intro_exit_progress, 0.0, 1.0);
     float workProgress = clamp(u_work_reveal_progress, 0.0, 1.0);
+    float workExitProgress = clamp(u_work_exit_progress, 0.0, 1.0);
     float progress = max(introProgress, workProgress);
 
     if (introProgress <= 0.001 && workProgress <= 0.001) {
@@ -70,7 +72,7 @@ const fragmentShaderSource = `
       return;
     }
 
-    if (workProgress >= 0.999) {
+    if (workProgress >= 0.999 && workExitProgress <= 0.001) {
       gl_FragColor = texture2D(u_work, uv);
       return;
     }
@@ -98,7 +100,8 @@ const fragmentShaderSource = `
     vec4 workColor = texture2D(u_work, uv - displacement * (1.35 - workProgress));
 
     introColor *= introAlpha;
-    workColor *= workAlpha;
+    float workExitAlpha = 1.0 - smoothstep(0.0, 1.0, workExitProgress + (n1 - 0.5) * 0.2 + wave * 0.024);
+    workColor *= workAlpha * workExitAlpha;
 
     gl_FragColor = introColor + workColor;
   }
@@ -256,6 +259,7 @@ function createRenderer(canvas) {
     uv: gl.getAttribLocation(program, 'a_uv'),
     work: gl.getUniformLocation(program, 'u_work'),
     workRevealProgress: gl.getUniformLocation(program, 'u_work_reveal_progress'),
+    workExitProgress: gl.getUniformLocation(program, 'u_work_exit_progress'),
   }
 
   gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer)
@@ -279,7 +283,7 @@ function createRenderer(canvas) {
       gl.deleteTexture(workTexture)
       gl.deleteProgram(program)
     },
-    render(introBuffer, workBuffer, introExitProgress, workRevealProgress, time) {
+    render(introBuffer, workBuffer, introExitProgress, workRevealProgress, workExitProgress, time) {
       gl.viewport(0, 0, canvas.width, canvas.height)
       gl.clearColor(0, 0, 0, 0)
       gl.clear(gl.COLOR_BUFFER_BIT)
@@ -309,6 +313,7 @@ function createRenderer(canvas) {
       gl.uniform1f(locations.intensity, 0.48)
       gl.uniform1f(locations.time, time)
       gl.uniform1f(locations.workRevealProgress, workRevealProgress)
+      gl.uniform1f(locations.workExitProgress, workExitProgress)
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
     },
   }
@@ -324,6 +329,7 @@ export function useIntroImageGroupCanvas(
   const visualStateRef = useRef({
     introExitProgress: 0,
     workRevealProgress: 0,
+    workExitProgress: 0,
   })
   const loadedVisualsRef = useRef(null)
   const drawRef = useRef(() => {})
@@ -415,6 +421,7 @@ export function useIntroImageGroupCanvas(
         buffers.work,
         visualState.introExitProgress,
         visualState.workRevealProgress,
+        visualState.workExitProgress,
         window.performance.now() / 1000,
       )
     }
@@ -468,10 +475,11 @@ export function useIntroImageGroupCanvas(
 
   return {
     redraw: () => drawRef.current(),
-    setTransitionState: ({ introExitProgress = 0, workRevealProgress = 0 } = {}) => {
+    setTransitionState: ({ introExitProgress = 0, workRevealProgress = 0, workExitProgress = 0 } = {}) => {
       visualStateRef.current = {
         introExitProgress: gsap.utils.clamp(0, 1, introExitProgress),
         workRevealProgress: gsap.utils.clamp(0, 1, workRevealProgress),
+        workExitProgress: gsap.utils.clamp(0, 1, workExitProgress),
       }
       drawRef.current()
     },

@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import groupImage from '@/assets/Group.png'
 import groupOverlayImage from '@/assets/Group1.png'
 import burgerImage from '@/assets/Burger.png'
+import webImage from '@/assets/web.png'
 import { introImageMaskTiming } from '../../introVisualTiming'
 import {
   getIntroImageTransitionEnd,
@@ -44,6 +45,10 @@ const landingVisuals = {
       },
     },
   },
+  profile: {
+    layers: { base: webImage, overlay: null },
+    frame: { base: { scale: 1, translateXRatio: 0, translateYRatio: 0 } },
+  },
 }
 
 function getSectionScrollTop(section) {
@@ -59,6 +64,7 @@ function getIntroToWorkVisualState(progress) {
 export function LandingImageGroup({ anchorRef, sectionId, sectionRef }) {
   const canvasRef = useRef(null)
   const maskRef = useRef(null)
+  const webRef = useRef(null)
   const portalContainer = useBodyLayerPortal({
     id: 'landing-image-group',
     placement: 'first',
@@ -75,6 +81,7 @@ export function LandingImageGroup({ anchorRef, sectionId, sectionRef }) {
   const imageTransitionStateRef = useRef({
     introExitProgress: 0,
     workRevealProgress: 0,
+    workExitProgress: 0,
   })
 
   canvasApiRef.current = canvasApi
@@ -102,6 +109,37 @@ export function LandingImageGroup({ anchorRef, sectionId, sectionRef }) {
       portalContainer.className = ''
       portalContainer.removeAttribute('aria-hidden')
     }
+  }, [portalContainer])
+
+  useLayoutEffect(() => {
+    const profileSection = document.getElementById('profile')
+    if (!profileSection) return undefined
+    const trigger = landingScrollTriggers.create('profile', {
+      id: 'landing-image-group-work-exit', trigger: profileSection,
+      start: 'top bottom', end: 'top top', scrub: true, invalidateOnRefresh: true,
+      onUpdate: (self) => {
+        imageTransitionStateRef.current = { ...imageTransitionStateRef.current, workExitProgress: gsap.utils.clamp(0, 1, self?.progress ?? 0) }
+        syncCanvasState()
+      },
+    })
+    return () => trigger.kill()
+  }, [portalContainer])
+
+  useLayoutEffect(() => {
+    const profileSection = document.getElementById('profile')
+    const web = webRef.current
+    if (!profileSection || !web) return undefined
+    const ctx = gsap.context(() => {
+      gsap.set(web, { autoAlpha: 0, scale: 1.06, filter: 'blur(18px)', transformOrigin: '50% 50%' })
+      gsap.to(web, {
+        autoAlpha: 1, scale: 1, filter: 'blur(0px)', ease: 'none',
+        scrollTrigger: landingScrollTriggers.config('profile', {
+          id: 'landing-web-fixed-reveal', trigger: profileSection,
+          start: 'top bottom', end: 'top top', scrub: true, invalidateOnRefresh: true,
+        }),
+      })
+    }, web)
+    return () => ctx.revert()
   }, [portalContainer])
 
   useLayoutEffect(() => {
@@ -276,11 +314,12 @@ export function LandingImageGroup({ anchorRef, sectionId, sectionRef }) {
         className="absolute inset-0 z-0 block size-full"
         aria-hidden="true"
       />
+      <img ref={webRef} src={webImage} alt="" className="pointer-events-none absolute inset-0 z-[1] block h-full w-full object-cover" aria-hidden="true" />
       <div
         id="landing-image-mask"
         ref={maskRef}
         data-body-layer="landing-image-mask"
-        className="pointer-events-none absolute inset-0 z-[2] bg-[#f7f7f5]/44"
+        className="pointer-events-none absolute inset-0 z-[2] bg-[#f1f1f1]/44"
         aria-hidden="true"
       />
     </>,

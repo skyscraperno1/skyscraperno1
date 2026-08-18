@@ -20,9 +20,8 @@ export const homeSections = [
   {
     id: 'profile',
     nav: 'About',
-    eyebrow: '03 / About',
-    title: 'Skills',
-    tone: 'A compact profile of design engineering, AI tooling, and systems thinking.',
+    eyebrow: '03 / Agentic intelligence',
+    tone: 'Building exchanges for new and proven assets in AI age, and emerging AI capabilities into products people can trust and use.',
     accent: 'bg-[#9a9a9a]',
   },
   {
